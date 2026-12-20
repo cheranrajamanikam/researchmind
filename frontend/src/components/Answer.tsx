@@ -41,7 +41,9 @@ export function AssistantMessage({
   const cites: Citation[] = message.citations ?? [];
   const papers = new Set(cites.map((c) => c.paper_id)).size;
   const took = typeof message.meta?.took_s === "number" ? `${message.meta.took_s}s` : null;
+  const provider = typeof message.meta?.provider === "string" ? message.meta.provider : null;
   const model = typeof message.meta?.model === "string" ? message.meta.model : null;
+  const modelBadge = [provider, model].filter(Boolean).join(" / ");
 
   if (message.status === "insufficient") {
     return <InsufficientEvidence message={message.content} searched={searched} onAsk={onRephrase} />;
@@ -56,7 +58,7 @@ export function AssistantMessage({
     <div className={compact ? "copilot-answer" : "answer"}>
       <div className="answer__head">
         <span className="rm-mark">R</span>
-        <div><b>{head}</b><small>{sub}</small></div>
+        <div><b>{head}</b><small>{sub}{modelBadge ? ` · ${modelBadge}` : ""}</small></div>
         <Disclaimer />
       </div>
       <div className={compact ? undefined : "answer__body"}>
@@ -76,7 +78,7 @@ export function AssistantMessage({
           rows={[
             { label: "Retrieval", value: "Hybrid keyword + semantic search over your indexed passages" },
             { label: "Citations", value: "Written by the backend from the retrieved passages. The model only says which excerpt numbers it used." },
-            ...(model ? [{ label: "Answer model", value: `${model}${took ? ` · ${took}` : ""}` }] : []),
+            ...(modelBadge ? [{ label: "Provider / model", value: `${modelBadge}${took ? ` · ${took}` : ""}` }] : []),
           ]}
         />
       </div>

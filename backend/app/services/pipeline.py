@@ -11,7 +11,7 @@ from pathlib import Path
 from sqlalchemy.orm import Session
 
 from ..config import get_settings
-from ..db import SessionLocal
+from ..db import SessionLocal, db_write_guard
 from ..models import Chunk, Page, Paper
 from .chunking import chunk_document
 from .llm import get_llm
@@ -44,8 +44,9 @@ def sha256_file(path: Path) -> str:
 
 
 def _set(db: Session, paper: Paper, status: str, progress: int, stage: str, detail: str = "") -> None:
-    paper.status, paper.progress, paper.stage, paper.detail = status, progress, stage[:64], detail[:400]
-    db.commit()
+    with db_write_guard():
+        paper.status, paper.progress, paper.stage, paper.detail = status, progress, stage[:64], detail[:400]
+        db.commit()
 
 
 def process_paper(paper_id: int) -> None:
@@ -124,11 +125,15 @@ def _run(db: Session, paper: Paper) -> None:
             keyword_only_reason = f"Embedding failed ({e}). Keyword search works; fix the model and use Reindex."
             break
         for c, v in zip(batch, vecs, strict=True):
-            c.embedding, c.embedding_model = to_blob(v), llm.embed_model
+            c.embedding = to_blob(v)
+            c.embedding_provider = getattr(llm, "last_embed_provider", None) or getattr(llm, "name", "ollama")
+            c.embedding_model = getattr(llm, "last_embed_model", None) or llm.embed_model
+            c.embedding_stale = False
         done += len(batch)
         paper.embedded_count = done
         _set(db, paper, "embedding", 50 + int(45 * done / max(len(chunks), 1)), "Building semantic index", f"{done} of {len(chunks)} passages")
-    db.commit()
+    with db_write_guard():
+        db.commit()
     VECTOR_CACHE.bump()
 
     if keyword_only_reason:

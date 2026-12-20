@@ -2,12 +2,34 @@
 
 const TOKEN_KEY = "rm_token";
 
+export interface ErrorEnvelope {
+  code?: string;
+  message?: string;
+  hint?: string;
+  retryable?: boolean;
+  request_id?: string;
+  detail?: string | { msg?: string }[];
+}
+
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  code: string;
+  hint: string;
+  retryable: boolean;
+  requestId: string;
+
+  constructor(
+    status: number,
+    message: string,
+    opts: { code?: string; hint?: string; retryable?: boolean; requestId?: string } = {},
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.code = opts.code ?? `HTTP_${status}`;
+    this.hint = opts.hint ?? "";
+    this.retryable = opts.retryable ?? false;
+    this.requestId = opts.requestId ?? "";
   }
 }
 
@@ -30,15 +52,43 @@ export function setToken(token: string | null): void {
 
 export const UNAUTHORIZED_EVENT = "rm:unauthorized";
 
-async function parseError(res: Response): Promise<string> {
+export function friendlyErrorMessage(err: ApiError): string {
+  switch (err.code) {
+    case "PRIVACY_BLOCKED":
+      return `${err.message} Open Settings to enable cloud access or disable local-only on this project.`;
+    case "LLM_AUTH_ERROR":
+      return `${err.message} Open Settings to update or test your API key.`;
+    case "EXTRA_MISSING":
+      return `${err.message} Install optional extras from backend/requirements-extras.txt.`;
+    case "ILLEGAL_TRANSITION":
+    case "CHECKPOINT_REQUIRED":
+      return err.hint ? `${err.message} ${err.hint}` : err.message;
+    default:
+      return err.hint ? `${err.message} ${err.hint}` : err.message;
+  }
+}
+
+async function parseError(res: Response): Promise<ApiError> {
   try {
-    const body = await res.json();
-    if (typeof body?.detail === "string") return body.detail;
-    if (Array.isArray(body?.detail) && body.detail[0]?.msg) return String(body.detail[0].msg);
+    const body = (await res.json()) as ErrorEnvelope;
+    if (typeof body?.message === "string" && body.message) {
+      return new ApiError(res.status, body.message, {
+        code: body.code,
+        hint: body.hint,
+        retryable: body.retryable,
+        requestId: body.request_id,
+      });
+    }
+    if (typeof body?.detail === "string") {
+      return new ApiError(res.status, body.detail, { code: body.code, hint: body.hint, requestId: body.request_id });
+    }
+    if (Array.isArray(body?.detail) && body.detail[0]?.msg) {
+      return new ApiError(res.status, String(body.detail[0].msg), { code: "VALIDATION_ERROR" });
+    }
   } catch {
     /* not JSON */
   }
-  return `Request failed (${res.status})`;
+  return new ApiError(res.status, `Request failed (${res.status})`);
 }
 
 async function raw(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
@@ -56,13 +106,17 @@ async function raw(method: string, path: string, body?: unknown, signal?: AbortS
     res = await fetch(`/api${path}`, { method, headers, body: payload, signal });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
-    throw new ApiError(0, "Cannot reach the ResearchMind server. Is it still running?");
+    throw new ApiError(0, "Cannot reach the ResearchMind server. Is it still running?", {
+      code: "NETWORK_OFFLINE",
+      hint: "Check that the backend is running on localhost:8000 and try again.",
+      retryable: true,
+    });
   }
   if (res.status === 401 && token && !path.startsWith("/auth/")) {
     setToken(null);
     window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
   }
-  if (!res.ok) throw new ApiError(res.status, await parseError(res));
+  if (!res.ok) throw await parseError(res);
   return res;
 }
 
@@ -79,7 +133,6 @@ export const api = {
   patch: <T>(path: string, body?: unknown) => json<T>("PATCH", path, body ?? {}),
   del: <T = void>(path: string, body?: unknown) => json<T>("DELETE", path, body),
   upload: <T>(path: string, form: FormData) => json<T>("POST", path, form),
-  /** Download a protected resource (export zip, csv, markdown) and hand it to the browser as a file. */
   async download(path: string, filename: string, method: "GET" | "POST" = "GET"): Promise<void> {
     const res = await raw(method, path, method === "POST" ? {} : undefined);
     const url = URL.createObjectURL(await res.blob());
@@ -91,7 +144,6 @@ export const api = {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   },
-  /** URL for opening the original PDF in a new tab (GET endpoints accept ?token= because tabs cannot send headers). */
   paperFileUrl(paperId: number, page?: number): string {
     const t = getToken();
     return `/api/papers/${paperId}/file${t ? `?token=${encodeURIComponent(t)}` : ""}${page ? `#page=${page}` : ""}`;

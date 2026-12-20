@@ -1,0 +1,114 @@
+﻿researchmind-frontend@1.0.0 C:\Users\chera\Downloads\ResearchMind-final\researchmind\frontend
++-- @fontsource-variable/inter@5.3.0
++-- @fontsource-variable/source-serif-4@5.3.0
++-- @tailwindcss/vite@4.3.3
+| +-- @tailwindcss/node@4.3.3
+| +-- @tailwindcss/oxide@4.3.3
+| +-- tailwindcss@4.3.3 deduped
+| `-- vite@8.3.4 deduped
++-- @testing-library/jest-dom@6.9.1
+| +-- @adobe/css-tools@4.5.0
+| +-- aria-query@5.3.0
+| +-- css.escape@1.5.1
+| +-- dom-accessibility-api@0.6.3
+| +-- picocolors@1.1.1
+| `-- redent@3.0.0
++-- @testing-library/react@16.3.3
+| +-- @babel/runtime@7.29.10
+| +-- @testing-library/dom@10.4.2
+| +-- @types/react-dom@19.3.0 deduped
+| +-- @types/react@19.3.0 deduped
+| +-- react-dom@19.3.0 deduped
+| `-- react@19.3.0 deduped
++-- @testing-library/user-event@14.6.7
+| `-- @testing-library/dom@10.4.2 deduped
++-- @types/node@22.20.5
+| `-- undici-types@6.21.0
++-- @types/react-dom@19.3.0
+| `-- @types/react@19.3.0 deduped
++-- @types/react@19.3.0
+| `-- csstype@3.2.3
++-- @vitejs/plugin-react@6.1.2
+| +-- UNMET OPTIONAL DEPENDENCY @rolldown/plugin-babel@^0.1.7 || ^0.2.0
+| +-- @rolldown/pluginutils@1.0.1
+| +-- UNMET OPTIONAL DEPENDENCY babel-plugin-react-compiler@^1.0.0
+| +-- UNMET OPTIONAL DEPENDENCY oxc-transform-react@^0.152.0
+| `-- vite@8.3.4 deduped
++-- jsdom@26.1.0
+| +-- UNMET OPTIONAL DEPENDENCY canvas@^3.0.0
+| +-- cssstyle@4.6.0
+| +-- data-urls@5.0.0
+| +-- decimal.js@10.6.0
+| +-- html-encoding-sniffer@4.0.0
+| +-- http-proxy-agent@7.0.2
+| +-- https-proxy-agent@7.0.6
+| +-- is-potential-custom-element-name@1.0.1
+| +-- nwsapi@2.2.28
+| +-- parse5@7.3.0
+| +-- rrweb-cssom@0.8.0
+| +-- saxes@6.0.0
+| +-- symbol-tree@3.2.4
+| +-- tough-cookie@5.1.2
+| +-- w3c-xmlserializer@5.0.0
+| +-- webidl-conversions@7.0.0
+| +-- whatwg-encoding@3.1.1
+| +-- whatwg-mimetype@4.0.0
+| +-- whatwg-url@14.2.0
+| +-- ws@8.22.0
+| `-- xml-name-validator@5.0.0
++-- react-dom@19.3.0
+| +-- react@19.3.0 deduped
+| `-- scheduler@0.28.0
++-- react-router-dom@7.18.4
+| +-- react-dom@19.3.0 deduped
+| +-- react-router@7.18.4
+| `-- react@19.3.0 deduped
++-- react@19.3.0
++-- tailwindcss@4.3.3
++-- typescript@5.9.3
++-- vite@8.3.4
+| +-- @types/node@22.20.5 deduped
+| +-- UNMET OPTIONAL DEPENDENCY @vitejs/devtools@^0.7.1
+| +-- UNMET OPTIONAL DEPENDENCY esbuild@^0.27.0 || ^0.28.0
+| +-- UNMET OPTIONAL DEPENDENCY fsevents@~2.3.3
+| +-- jiti@2.7.0
+| +-- UNMET OPTIONAL DEPENDENCY less@^4.0.0
+| +-- lightningcss@1.33.0
+| +-- picomatch@4.0.7
+| +-- postcss@8.5.29
+| +-- rolldown@1.2.13
+| +-- UNMET OPTIONAL DEPENDENCY sass-embedded@^1.70.0
+| +-- UNMET OPTIONAL DEPENDENCY sass@^1.70.0
+| +-- UNMET OPTIONAL DEPENDENCY stylus@>=0.54.8
+| +-- UNMET OPTIONAL DEPENDENCY sugarss@^5.0.0
+| +-- UNMET OPTIONAL DEPENDENCY terser@^5.16.0
+| +-- tinyglobby@0.2.17
+| +-- UNMET OPTIONAL DEPENDENCY tsx@^4.8.1
+| `-- UNMET OPTIONAL DEPENDENCY yaml@^2.4.2
+`-- vitest@5.0.3
+  +-- UNMET OPTIONAL DEPENDENCY @edge-runtime/vm@*
+  +-- UNMET OPTIONAL DEPENDENCY @opentelemetry/api@^1.9.0
+  +-- @types/chai@5.2.3
+  +-- @types/node@22.20.5 deduped
+  +-- UNMET OPTIONAL DEPENDENCY @vitest/browser-playwright@5.0.3
+  +-- UNMET OPTIONAL DEPENDENCY @vitest/browser-preview@5.0.3
+  +-- UNMET OPTIONAL DEPENDENCY @vitest/browser-webdriverio@^5.0.0-beta.5 || >=5.0.0
+  +-- UNMET OPTIONAL DEPENDENCY @vitest/coverage-istanbul@5.0.3
+  +-- UNMET OPTIONAL DEPENDENCY @vitest/coverage-v8@5.0.3
+  +-- @vitest/mocker@5.0.3
+  +-- UNMET OPTIONAL DEPENDENCY @vitest/ui@5.0.3
+  +-- chai@6.3.0
+  +-- es-module-lexer@2.3.2
+  +-- expect-type@1.4.0
+  +-- UNMET OPTIONAL DEPENDENCY happy-dom@*
+  +-- jsdom@26.1.0 deduped
+  +-- magic-string@1.4.3
+  +-- obug@2.2.1
+  +-- picomatch@4.0.7 deduped
+  +-- std-env@4.3.0
+  +-- tinybench@6.2.2
+  +-- tinyexec@1.3.1
+  +-- tinyglobby@0.2.17 deduped
+  +-- vite@8.3.4 deduped
+  `-- why-is-node-running@3.2.1
+

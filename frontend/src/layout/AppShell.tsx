@@ -23,8 +23,9 @@ function Toasts() {
 }
 
 export function AppShell() {
-  const { copilotOpen, evidenceOpen, project } = useApp();
+  const { copilotOpen, evidenceOpen, project, settings } = useApp();
   const { pathname } = useLocation();
+  const cloudActive = settings?.cloud_enabled === true && !project?.local_only;
 
   useEffect(() => { document.getElementById("main")?.scrollTo?.({ top: 0 }); window.scrollTo?.({ top: 0 }); }, [pathname]);
 
@@ -35,6 +36,11 @@ export function AppShell() {
         <Sidebar />
         <div className="app-main">
           <Topbar />
+          {cloudActive && (
+            <div className="banner banner--warning" role="status" style={{ borderRadius: 0, margin: 0, justifyContent: "space-between" }}>
+              <span><b>Cloud LLM is active:</b> paper excerpts may be sent to Google when cloud tasks run. <Link to="/settings">Manage privacy settings</Link>.</span>
+            </div>
+          )}
           <main className="content" id="main" tabIndex={-1}>
             {project || pathname.startsWith("/projects") || pathname === "/settings" ? <Outlet /> : (
               <div className="screen">

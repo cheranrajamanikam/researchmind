@@ -60,7 +60,7 @@ def rebuild_frontend() -> bool:
     if subprocess.run([npm, "run", "build"], cwd=FRONTEND).returncode != 0:
         _line(FAIL, "frontend build failed")
         return False
-    _line(OK, f"frontend built → {DIST}")
+    _line(OK, f"frontend built -> {DIST}")
     return True
 
 
@@ -78,7 +78,7 @@ def check() -> int:
     missing = [m for m in ("fastapi", "uvicorn", "sqlalchemy", "alembic", "pydantic_settings", "pypdf", "pdfplumber",
                            "httpx", "numpy", "bcrypt", "jwt", "multipart") if importlib.util.find_spec(m) is None]
     if missing:
-        _line(FAIL, f"missing Python packages: {', '.join(missing)} → pip install -r backend/requirements.txt")
+        _line(FAIL, f"missing Python packages: {', '.join(missing)} -> pip install -r backend/requirements.txt")
         problems += 1
     else:
         _line(OK, "Python packages installed")
@@ -92,7 +92,7 @@ def check() -> int:
     if (DIST / "index.html").exists():
         _line(OK, "frontend is built")
     else:
-        _line(WARN, "frontend not built yet → python run.py --rebuild")
+        _line(WARN, "frontend not built yet -> python run.py --rebuild")
 
     if not missing:
         try:
@@ -109,12 +109,40 @@ def check() -> int:
             _line(OK, f"data folder is writable: {cfg.data_dir}")
             init_engine()
             upgrade_to_head(cfg.db_url)
-            _line(OK, f"database ready ({cfg.db_url.split('://')[0]})")
+            from sqlalchemy import text as _sql
+            from app.db import check_integrity
+            from app.services import keys as _keys
+
+            ok_int, int_msg = check_integrity()
+            _line(OK if ok_int else FAIL, f"database ready ({cfg.db_url.split('://')[0]}, integrity={int_msg})")
+            if not ok_int:
+                problems += 1
             db = SessionLocal()
             try:
                 s = settings_store.get_all(db)
+                try:
+                    head = db.execute(_sql("SELECT version_num FROM alembic_version")).scalar()
+                    _line(OK, f"migration head: {head}")
+                except Exception:
+                    _line(WARN, "migration head unreadable")
             finally:
                 db.close()
+            _line(OK, f"flags: llm_provider={s.get('llm_provider')} cloud={s.get('cloud_enabled')} online_discovery={s.get('online_discovery')} pdf_fetch={s.get('pdf_fetch')}")
+            ks = _keys.key_status()
+            _line(OK, f"Gemini key: {ks['masked']} ({ks['source']})" if ks["configured"] else "Gemini key: not configured")
+            try:
+                import google.genai as _gg  # type: ignore[import-not-found]
+                _line(OK, f"google-genai SDK: {_gg.__version__}")
+            except Exception:
+                _line(WARN, "google-genai not installed (optional; needed only for Gemini)")
+            opt_pkgs = ("keyring", "tenacity", "jsonschema", "scikit-learn", "python-docx", "huey", "sqlite-vec", "sentence-transformers", "ocrmypdf")
+            import importlib.metadata as _meta
+            installed = {d.metadata["Name"].lower(): d.version for d in _meta.distributions() if d.metadata.get("Name")}
+            have_opt = [f"{p}={installed[p]}" for p in opt_pkgs if p in installed]
+            miss_opt = [p for p in opt_pkgs if p not in installed]
+            _line(OK, f"extras installed: {', '.join(have_opt) or 'none'}")
+            if miss_opt:
+                _line(WARN, f"extras missing (optional): {', '.join(miss_opt)}")
             client = OllamaClient(s["ollama_url"], s["answer_model"], s["embed_model"], timeout=4.0)
             try:
                 version, models = client.version(), client.list_models()
@@ -124,7 +152,7 @@ def check() -> int:
                     if have:
                         _line(OK, f"{label} model installed: {name}")
                     else:
-                        _line(WARN, f"{label} model not installed → ollama pull {name}")
+                        _line(WARN, f"{label} model not installed -> ollama pull {name}")
             except (OllamaUnavailable, OllamaError) as e:
                 _line(WARN, f"Ollama not reachable at {s['ollama_url']} ({e}). Keyword search still works; start Ollama for answers and semantic search.")
         except Exception as e:  # noqa: BLE001 - this is a diagnostic; report anything

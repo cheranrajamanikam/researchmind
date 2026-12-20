@@ -1,6 +1,6 @@
 # secrets and local data (database, uploaded PDFs, generated secret key, eval reports)
 .env
-data/
+/data/
 *.db
 
 # python

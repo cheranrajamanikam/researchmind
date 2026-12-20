@@ -44,21 +44,24 @@ class _VectorCache:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._version = 0
-        self._entries: dict[tuple[int, str], tuple[int, np.ndarray, list[int]]] = {}
+        self._entries: dict[tuple[int, str, str], tuple[int, np.ndarray, list[int]]] = {}
 
     def bump(self) -> None:
         with self._lock:
             self._version += 1
 
-    def get(self, db: Session, project_id: int | None, model: str) -> tuple[np.ndarray, list[int]]:
-        key = (project_id or 0, model)
+    def get(self, db: Session, project_id: int | None, model: str, provider: str = "ollama") -> tuple[np.ndarray, list[int]]:
+        key = (project_id or 0, provider, model)
         with self._lock:
             ent = self._entries.get(key)
             if ent and ent[0] == self._version:
                 return ent[1], ent[2]
             version = self._version
         q = db.query(Chunk.id, Chunk.embedding).join(Paper, Paper.id == Chunk.paper_id).filter(
-            Chunk.embedding.isnot(None), Chunk.embedding_model == model
+            Chunk.embedding.isnot(None),
+            Chunk.embedding_model == model,
+            Chunk.embedding_stale.is_(False),
+            ((Chunk.embedding_provider == provider) | ((Chunk.embedding_provider.is_(None)) & (provider == "ollama"))),
         )
         if project_id:
             q = q.filter(Paper.project_id == project_id)
@@ -119,7 +122,8 @@ def semantic_search(
     db: Session, llm: LLMClient, query: str, project_id: int | None, k: int
 ) -> list[Hit]:
     qv = np.asarray(llm.embed([query])[0], dtype=np.float32)  # first, so "Ollama offline" is detected even with no index
-    mat, ids = VECTOR_CACHE.get(db, project_id, llm.embed_model)
+    provider = getattr(llm, "last_embed_provider", None) or getattr(llm, "name", "ollama")
+    mat, ids = VECTOR_CACHE.get(db, project_id, llm.embed_model, provider=provider)
     if not ids:
         return []
     if qv.size != mat.shape[1]:

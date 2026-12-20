@@ -1,0 +1,158 @@
+﻿frontend\src\components\PaperPicker.tsx:11: const res = useApi((s) => api.get<Paper[]>(`/papers?project_id=${pid}`, s), [pid], pid > 0);
+frontend\src\context\AppContext.tsx:92: const rows = await api.get<Project[]>("/projects");
+frontend\src\context\AppContext.tsx:104: const s = await api.get<OllamaStatus>("/system/ollama");
+frontend\src\context\AppContext.tsx:113: const [, s] = await Promise.all([refreshProjects(), api.get<AppSettings>("/settings")]);
+frontend\src\context\AppContext.tsx:121: const st = await api.get<{ setup_required: boolean; user_name: string | null }>("/auth/status");
+frontend\src\context\AppContext.tsx:126: const me = await api.get<{ name: string }>("/auth/me");
+frontend\src\context\AppContext.tsx:155: await finishAuth(await api.post("/auth/login", { password }));
+frontend\src\context\AppContext.tsx:158: await finishAuth(await api.post("/auth/setup", { name, password }));
+frontend\src\context\AppContext.tsx:168: const next = await api.put<AppSettings>("/settings", patch);
+frontend\src\context\AppContext.tsx:181: api.get<Paper[]>(`/jobs?project_id=${projectId}`).then(setJobs).catch(() => undefined);
+frontend\src\layout\Drawers.tsx:46: return api.post<{ assistant: Message }>("/copilot/ask", { project_id: project.id, question, reading_mode: readingMode });
+frontend\src\layout\Topbar.tsx:15: api.get<QueueJob[]>(`/jobs/queue${q}`).then((rows) => { setQueueJobs(rows); setError(""); }).catch((e) => setError((e as Error).message));
+frontend\src\layout\Topbar.tsx:24: try { await api.post(`/jobs/${jobId}/${op}`); load(); } catch (e) { setError((e as Error).message); }
+frontend\src\pages\CitationAudit.tsx:40: const lib = useApi((s) => api.get<AuditResponse>(`/projects/${pid}/citation-audit`, s), [pid], pid > 0);
+frontend\src\pages\CitationAudit.tsx:48: setOut(await api.post<AuditResponse>(`/projects/${pid}/citation-audit`, { text: draft, mapping: usable }));
+frontend\src\pages\Contradictions.tsx:37: const res = useApi((s) => api.get<ContradictionsResponse>(`/projects/${pid}/contradictions?tolerance=${applied}`, s), [pid, applied], pid > 0 && applied !== null);
+frontend\src\pages\DecisionLog.tsx:36: const res = useApi((s) => api.get<Decision[]>(`/projects/${pid}/decisions`, s), [pid], pid > 0);
+frontend\src\pages\DecisionLog.tsx:43: await api.post(`/projects/${pid}/decisions`, { title: d.title, rationale: d.rationale, method: d.method, dataset: d.dataset, metric: d.metric, evidence });
+frontend\src\pages\DecisionLog.tsx:50: try { await api.post(`/alerts/${id}/resolve`); res.reload(); } catch (e) { toast((e as Error).message, "error"); }
+frontend\src\pages\DecisionLog.tsx:53: try { await api.del(`/decisions/${id}`); res.reload(); } catch (e) { toast((e as Error).message, "error"); }
+frontend\src\pages\Diagnostics.tsx:24: const res = useApi((s) => api.get<DiagData>("/system/diagnostics", s), [], true);
+frontend\src\pages\Diagnostics.tsx:27: const created = await api.post<{ project_id: number; papers_added: number }>("/onboarding/sample-project");
+frontend\src\pages\Evaluation.tsx:16: const runs = useApi((s) => api.get<EvalRun[]>(`/projects/${pid}/eval/runs`, s), [pid], pid > 0);
+frontend\src\pages\Evaluation.tsx:17: const questions = useApi((s) => api.get<{ count: number }>(`/projects/${pid}/eval/questions`, s), [pid], pid > 0);
+frontend\src\pages\Evaluation.tsx:21: const detail = useApi((s) => api.get<EvalRun>(`/eval/runs/${runId}`, s), [runId], runId !== null);
+frontend\src\pages\Evaluation.tsx:24: const r = await api.post<{ questions: number }>(`/projects/${pid}/eval/samples`);
+frontend\src\pages\Evaluation.tsx:29: const r = await api.post<EvalRun>(`/projects/${pid}/eval/run`, { k: 10, use_judge: false });
+frontend\src\pages\Evaluation.tsx:55: {current && <Button icon="download" onClick={() => void api.download(`/eval/runs/${current.id}/report.md`, `researchmind-eval-${current.id}.md`)}>Export report</Button>}
+frontend\src\pages\ExtractionReview.tsx:33: const res = useApi((s) => api.get<ProjectExtraction>(`/projects/${pid}/extraction`, s), [pid], pid > 0);
+frontend\src\pages\ExtractionReview.tsx:50: const upd = await api.patch<PaperFields>(`/fields/${f.id}`, { action, value });
+frontend\src\pages\ExtractionReview.tsx:54: await api.post(`/papers/${entry!.paper.id}/extract`);
+frontend\src\pages\FindReferences.tsx:55: const r = await api.post<Receipt>(`/projects/${pid}/discover`, body);
+frontend\src\pages\FindReferences.tsx:61: await api.post(`/projects/${pid}/reading`, {
+frontend\src\pages\GapMap.tsx:19: const res = useApi((s) => api.get<GapResponse>(`/projects/${pid}/gaps${applied ? `?threshold=${applied}` : ""}`, s), [pid, applied], pid > 0);
+frontend\src\pages\Library.tsx:16: const res = useApi((s) => api.get<Paper[]>(`/papers?project_id=${pid}`, s), [pid], pid > 0);
+frontend\src\pages\Library.tsx:25: for (const p of papers) await api.del(`/papers/${p.id}`);
+frontend\src\pages\Library.tsx:34: for (const id of ids) await api.post(`/papers/${id}/reindex`);
+frontend\src\pages\Library.tsx:40: const exportAll = useAction(() => api.download("/data/export", "researchmind-export.zip", "POST"));
+frontend\src\pages\LiteratureGraph.tsx:19: const res = useApi((s) => api.get<GraphData>(`/projects/${pid}/graph`, s), [pid], pid > 0);
+frontend\src\pages\LiteratureGraph.tsx:27: const g = await api.post<GraphData>(`/projects/${pid}/graph/build`);
+frontend\src\pages\LiteratureGraph.tsx:33: await api.patch(`/graph/clusters/${cid}`, { label });
+frontend\src\pages\LiteratureGraph.tsx:70: <Button onClick={() => void api.download(`/projects/${pid}/graph/export.graphml`, "graph.graphml")}>GraphML</Button>
+frontend\src\pages\LiteratureGraph.tsx:71: <Button onClick={() => void api.download(`/projects/${pid}/graph/export.csv`, "graph-edges.csv")}>CSV</Button>
+frontend\src\pages\LiteratureGraph.tsx:72: <Button onClick={() => void api.download(`/projects/${pid}/graph/export.bib`, "corpus.bib")}>BibTeX</Button>
+frontend\src\pages\Login.tsx:64: const res = await api.post<{ token: string }>("/auth/setup", { name: name.trim(), password: pw });
+frontend\src\pages\Login.tsx:66: const [o, s] = await Promise.all([api.get<OllamaStatus>("/system/ollama"), api.get<AppSettings>("/settings")]);
+frontend\src\pages\Login.tsx:74: await api.put("/settings", { answer_model: answer, embed_model: embed });
+frontend\src\pages\Manuscript.tsx:15: const res = useApi((s) => api.get<{ paragraphs: MPara[]; ledger: LedgerSum }>(`/projects/${pid}/manuscript`, s), [pid], pid > 0);
+frontend\src\pages\Manuscript.tsx:22: setBundle(await api.get(`/projects/${pid}/presubmission`));
+frontend\src\pages\Manuscript.tsx:33: <Button onClick={() => void act.run(async () => { const r = await api.post<{ imported: number }>(`/projects/${pid}/manuscript/import-survey`); toast(`Imported ${r.imported} accepted paragraph(s)`); })}>Import accepted survey</Button>
+frontend\src\pages\Manuscript.tsx:34: <Button onClick={() => void api.download(`/projects/${pid}/export.md`, "manuscript.md")}>Export MD</Button>
+frontend\src\pages\Manuscript.tsx:35: <Button onClick={() => void api.download(`/projects/${pid}/export.tex`, "manuscript.tex")}>Export LaTeX</Button>
+frontend\src\pages\Manuscript.tsx:36: <Button onClick={() => void api.download(`/projects/${pid}/export.bib`, "references.bib")}>BibTeX</Button>
+frontend\src\pages\Manuscript.tsx:37: <Button onClick={() => void api.download(`/projects/${pid}/export.docx`, "manuscript.docx")}>DOCX</Button>
+frontend\src\pages\Manuscript.tsx:50: <Button onClick={() => void api.download(`/projects/${pid}/disclosure.md`, "ai-disclosure.md")}>Disclosure MD</Button>
+frontend\src\pages\Manuscript.tsx:51: <Button onClick={() => void api.download(`/projects/${pid}/disclosure.tex`, "ai-disclosure.tex")}>Disclosure LaTeX</Button>
+frontend\src\pages\Manuscript.tsx:78: <Button variant="primary" disabled={!text.trim() || act.busy} onClick={() => void act.run(async () => { await api.post(`/projects/${pid}/manuscript/paragraphs`, { section_title: sec, text }); setText(""); toast("Paragraph added (human origin)"); })}>Add paragraph</Button>
+frontend\src\pages\NumericConsistency.tsx:14: const out = useApi((s) => api.get<NumericResponse>(`/papers/${paperId}/numeric`, s), [paperId], paperId !== null);
+frontend\src\pages\Overclaim.tsx:19: const r = await api.post<OverclaimResponse>(`/projects/${pid}/overclaim`, { text });
+frontend\src\pages\Overview.tsx:20: await api.patch(`/projects/${data.project.id}`, { think_first: v });
+frontend\src\pages\Overview.tsx:178: const res = useApi((s) => api.get<OverviewData>(`/projects/${pid}/overview`, s), [pid, projects.length, activeJobs], pid > 0);
+frontend\src\pages\Overview.tsx:179: const reading = useApi((s) => api.get<ReadingItem[]>(`/projects/${pid}/reading`, s), [pid], pid > 0);
+frontend\src\pages\PaperDiff.tsx:23: const r = await api.post<DiffResponse>(`/projects/${pid}/diff`, { paper_ids: ids });
+frontend\src\pages\PredictionGate.tsx:42: const past = useApi((s) => api.get<Past[]>(`/projects/${pid}/predictions`, s), [pid], pid > 0);
+frontend\src\pages\PredictionGate.tsx:45: const r = await api.post<PredictionResult>(`/projects/${pid}/predictions`, { paper_ids: selected, prediction: text.trim() });
+frontend\src\pages\PredictionGate.tsx:52: await api.patch(`/predictions/${result.id}`, { reflection });
+frontend\src\pages\PredictionGate.tsx:56: const r = await api.get<PredictionResult>(`/predictions/${id}`);
+frontend\src\pages\PredictionGate.tsx:61: try { await api.patch(`/projects/${pid}`, { think_first: v }); await refreshProjects(); }
+frontend\src\pages\PriorWork.tsx:21: const run = useAction(async () => setOut(await api.post<PriorWorkResponse>(`/projects/${pid}/prior-work`, { idea: idea.trim() })));
+frontend\src\pages\PriorWork.tsx:23: await api.post(`/projects/${pid}/reading`, { title: c.title, authors: c.authors, year: c.year, venue: c.venue, url: c.url, why: c.why, tags: c.tags, paper_id: c.paper_id });
+frontend\src\pages\Projects.tsx:41: await api.del(`/projects/${id}`);
+frontend\src\pages\Projects.tsx:68: const created = await api.post<{ id: number }>("/projects", v);
+frontend\src\pages\Projects.tsx:97: const overview = useApi((s) => api.get<Overview>(`/projects/${pid}/overview`, s), [pid], !!project);
+frontend\src\pages\Projects.tsx:98: const papers = useApi((s) => api.get<Paper[]>(`/papers?project_id=${pid}`, s), [pid], tab === "papers");
+frontend\src\pages\Projects.tsx:99: const threads = useApi((s) => api.get<Thread[]>(`/threads?project_id=${pid}`, s), [pid], tab === "threads");
+frontend\src\pages\Projects.tsx:100: const decisions = useApi((s) => api.get<Decision[]>(`/projects/${pid}/decisions`, s), [pid], tab === "decisions");
+frontend\src\pages\Projects.tsx:101: const notes = useApi((s) => api.get<ProvDoc[]>(`/projects/${pid}/provenance`, s), [pid], tab === "notes");
+frontend\src\pages\Projects.tsx:142: api.patch(`/projects/${pid}`, { local_only: val }).then(() => { void refreshProjects(); toast(val ? "Project locked to local-only" : "Project allows configured cloud tasks"); }).catch((err) => toast((err as Error).message, "error"));
+frontend\src\pages\Projects.tsx:194: onDone={async (v) => { await api.patch(`/projects/${pid}`, v); await refreshProjects(); overview.reload(); toast("Project updated"); }} />
+frontend\src\pages\Provenance.tsx:26: onSaved(await api.patch<ProvDoc>(`/provenance/${doc.id}`, { title, content, marks }));
+frontend\src\pages\Provenance.tsx:81: const list = useApi((s) => api.get<ProvDoc[]>(`/projects/${pid}/provenance`, s), [pid], pid > 0);
+frontend\src\pages\Provenance.tsx:83: const detail = useApi((s) => api.get<ProvDoc>(`/provenance/${docId}`, s), [docId], docId !== null);
+frontend\src\pages\Provenance.tsx:86: const d = await api.post<ProvDoc>(`/projects/${pid}/provenance`, { title: "Untitled notes", content: "" });
+frontend\src\pages\Provenance.tsx:92: await api.del(`/provenance/${docId}`);
+frontend\src\pages\Provenance.tsx:102: {d && <Button icon="download" onClick={() => void api.download(`/provenance/${d.id}/export.csv`, `provenance-${d.id}.csv`)}>Export CSV</Button>}
+frontend\src\pages\Provenance.tsx:103: {d && <Button icon="download" onClick={() => void api.download(`/provenance/${d.id}/export.json`, `provenance-${d.id}.json`)}>Export JSON</Button>}
+frontend\src\pages\ReadingList.tsx:52: const res = useApi((s) => api.get<ReadingItem[]>(`/projects/${pid}/reading`, s), [pid], pid > 0);
+frontend\src\pages\ReadingList.tsx:56: const upd = await api.patch<ReadingItem>(`/reading/${id}`, body);
+frontend\src\pages\ReadingList.tsx:62: await api.del(`/reading/${id}`);
+frontend\src\pages\Receipts.tsx:17: const res = useApi((s) => api.get<Receipt[]>(`/projects/${pid}/receipts`, s), [pid], pid > 0);
+frontend\src\pages\Receipts.tsx:49: const res = useApi((s) => api.get<Receipt>(`/receipts/${rid}`, s), [rid], Number.isFinite(rid));
+frontend\src\pages\Reproducibility.tsx:17: const out = useApi((s) => api.get<ReproResponse>(`/papers/${paperId}/reproducibility`, s), [paperId], paperId !== null);
+frontend\src\pages\ResearchBrief.tsx:45: const taxRes = useApi((s) => api.get<Taxonomy>("/taxonomy", s), [], true);
+frontend\src\pages\ResearchBrief.tsx:46: const briefRes = useApi((s) => api.get<{ exists: boolean; brief: BriefData | null }>(`/projects/${pid}/brief`, s), [pid], pid > 0);
+frontend\src\pages\ResearchBrief.tsx:47: const versionsRes = useApi((s) => api.get<BriefData[]>(`/projects/${pid}/brief/versions`, s), [pid], pid > 0);
+frontend\src\pages\ResearchBrief.tsx:87: const res = await api.post<{ brief: BriefData }>(`/projects/${pid}/brief`, {
+frontend\src\pages\ResearchBrief.tsx:136: const res = await api.post<{ node_id: string }>("/taxonomy/nodes", { level: "domain", label: customDomain.trim() });
+frontend\src\pages\ResearchBrief.tsx:144: const res = await api.post<{ available: boolean; options: string[]; note?: string; reason?: string }>(
+frontend\src\pages\ResearchBrief.tsx:158: const saved = await api.post<{ brief: BriefData }>(`/projects/${pid}/brief`, {
+frontend\src\pages\ResearchBrief.tsx:162: await api.post(`/projects/${pid}/brief/confirm`, { rationale: rationale.trim(), version: saved.brief.version });
+frontend\src\pages\Search.tsx:27: const out = await api.post<SearchResponse>("/search", { query: q, mode, project_id: scope ? pid : null, k: 20 });
+frontend\src\pages\Settings.tsx:36: const provInfo = useApi((s) => api.get<ProviderInfo>("/providers", s), [], true);
+frontend\src\pages\Settings.tsx:37: const ledger = useApi((s) => api.get<{ total: number; items: LLMCallRow[] }>(`/privacy/ledger?limit=50${projectId ? `&project_id=${projectId}` : ""}`, s), [projectId], true);
+frontend\src\pages\Settings.tsx:38: const embStatus = useApi((s) => api.get<EmbeddingStatus>(`/projects/${projectId}/embeddings/status`, s), [projectId], !!projectId);
+frontend\src\pages\Settings.tsx:53: const test = useAction(async () => setTested(await api.post<OllamaStatus>("/system/ollama/test", { url: url.trim() })));
+frontend\src\pages\Settings.tsx:69: const r = await api.post<{ masked: string; source: string }>("/settings/gemini-key", { api_key: apiKeyInput.trim() });
+frontend\src\pages\Settings.tsx:76: await api.del("/settings/gemini-key");
+frontend\src\pages\Settings.tsx:82: const r = await api.post<{ reachable: boolean; error?: string; models?: string[] }>("/settings/gemini/test", { model: geminiModel.trim() || undefined });
+frontend\src\pages\Settings.tsx:87: await api.post(`/projects/${projectId}/reembed`);
+frontend\src\pages\Settings.tsx:96: const exportAll = useAction(async () => { await api.download("/data/export", "researchmind-export.zip", "POST"); toast("Export created"); });
+frontend\src\pages\Settings.tsx:98: await api.del("/data", { confirm: "DELETE" });
+frontend\src\pages\Settings.tsx:226: <Button icon="download" onClick={() => void api.download(`/privacy/ledger.csv${projectId ? `?project_id=${projectId}` : ""}`, "llm-privacy-ledger.csv")}>Export CSV</Button>
+frontend\src\pages\SurveyPipeline.tsx:16: const plan = useApi((s) => api.get<{ exists: boolean; plan: { id: number; queries: string[]; sources: string[]; status: string; receipt_id: number | null } | null }>(`/projects/${pid}/survey/plan`, s), [pid], pid > 0);
+frontend\src\pages\SurveyPipeline.tsx:17: const screening = useApi((s) => api.get<{ prisma: Record<string, number>; items: { id: number; title: string; source: string; ai_suggestion: string; ai_reason_quote: string; decision: string }[] }>(`/projects/${pid}/survey/screening`, s), [pid], pid > 0);
+frontend\src\pages\SurveyPipeline.tsx:18: const acqs = useApi((s) => api.get<{ id: number; url: string; status: string; reason: string }[]>(`/projects/${pid}/survey/acquisitions`, s), [pid], pid > 0);
+frontend\src\pages\SurveyPipeline.tsx:19: const cards = useApi((s) => api.get<{ cards: { id: number; paper_title: string; paper_status: string; spot_checked: boolean; agreed: boolean | null; fields: Record<string, { value?: string; page?: number | null; quote?: string }> }[]; agreement_rate: number | null }>(`/projects/${pid}/survey/cards`, s), [pid], pid > 0);
+frontend\src\pages\SurveyPipeline.tsx:20: const outline = useApi((s) => api.get<{ id: number; status: string; sections: { id: string; title: string; notes: string }[] }>(`/projects/${pid}/survey/outline`, s), [pid], pid > 0);
+frontend\src\pages\SurveyPipeline.tsx:21: const paras = useApi((s) => api.get<{ id: number; section_title: string; draft_text: string; effective_text: string; citations: { paper_title: string; page: number; quote: string }[]; unsupported_flags: { sentence: string; reason: string }[]; status: string; provider: string; model: string }[]>(`/projects/${pid}/survey/paragraphs`, s), [pid], pid > 0);
+frontend\src\pages\SurveyPipeline.tsx:46: <Button onClick={() => void run.run(async () => { await api.post(`/projects/${pid}/survey/plan/draft`); plan.reload(); })}>Draft plan</Button>
+frontend\src\pages\SurveyPipeline.tsx:53: <Button disabled={plan.data.plan.status === "draft" || run.busy} onClick={() => void run.run(async () => { const r = await api.post<{ screening_added: number }>(`/projects/${pid}/survey/plan/${plan.data!.plan!.id}/execute`); toast(`Added ${r.screening_added} candidate(s) to screening`); plan.reload(); screening.reload(); })}>Execute search plan</Button>
+frontend\src\pages\SurveyPipeline.tsx:55: {cpBox("Approve Search Plan (CP3)", async () => { await api.post(`/projects/${pid}/survey/plan/${plan.data!.plan!.id}/approve`, { rationale }); setRationale(""); plan.reload(); toast("CP3 approved"); })}
+frontend\src\pages\SurveyPipeline.tsx:65: <Button icon="download" onClick={() => void api.download(`/projects/${pid}/survey/prisma.csv`, "prisma.csv")}>Export PRISMA CSV</Button>
+frontend\src\pages\SurveyPipeline.tsx:84: <Button key={d} variant={it.decision === d ? "primary" : "secondary"} onClick={() => void run.run(async () => { await api.patch(`/survey/screening/${it.id}`, { decision: d }); screening.reload(); })}>{d}</Button>
+frontend\src\pages\SurveyPipeline.tsx:89: {cpBox("Complete Screening (CP4)", async () => { await api.post(`/projects/${pid}/survey/screening/complete`, { rationale }); setRationale(""); toast("CP4 completed"); })}
+frontend\src\pages\SurveyPipeline.tsx:99: <Button onClick={() => void run.run(async () => { await api.post(`/projects/${pid}/survey/acquire`); acqs.reload(); toast("Acquisition pass finished"); })}>Attempt OA fetch</Button>
+frontend\src\pages\SurveyPipeline.tsx:106: {cpBox("Freeze Corpus (CP5)", async () => { await api.post(`/projects/${pid}/survey/corpus/freeze`, { rationale }); setRationale(""); toast("CP5 frozen"); })}
+frontend\src\pages\SurveyPipeline.tsx:114: <Button onClick={() => void run.run(async () => { await api.post(`/projects/${pid}/survey/cards/build`); cards.reload(); toast("Paper cards built"); })}>Build paper cards</Button>
+frontend\src\pages\SurveyPipeline.tsx:127: <Button variant={c.agreed === true ? "primary" : "secondary"} onClick={() => void run.run(async () => { await api.patch(`/survey/cards/${c.id}`, { agreed: true }); cards.reload(); })}>Agree</Button>
+frontend\src\pages\SurveyPipeline.tsx:128: <Button variant={c.agreed === false ? "danger" : "secondary"} onClick={() => void run.run(async () => { await api.patch(`/survey/cards/${c.id}`, { agreed: false }); cards.reload(); })}>Flag mismatch</Button>
+frontend\src\pages\SurveyPipeline.tsx:132: {cpBox("Complete Extraction Review (CP6)", async () => { await api.post(`/projects/${pid}/survey/extraction/complete`, { rationale }); setRationale(""); toast("CP6 recorded"); })}
+frontend\src\pages\SurveyPipeline.tsx:149: <Button onClick={() => void run.run(async () => { await api.put(`/projects/${pid}/survey/outline`, { sections: outline.data!.sections }); toast("Outline saved"); })}>Save outline</Button>
+frontend\src\pages\SurveyPipeline.tsx:151: {cpBox("Approve Outline (CP7)", async () => { await api.post(`/projects/${pid}/survey/outline/approve`, { rationale }); setRationale(""); outline.reload(); toast("CP7 approved"); })}
+frontend\src\pages\SurveyPipeline.tsx:159: <Button variant="primary" onClick={() => void run.run(async () => { await api.post(`/projects/${pid}/survey/draft`); paras.reload(); toast("Survey paragraphs drafted"); })}>Draft sections</Button>
+frontend\src\pages\SurveyPipeline.tsx:173: <Button variant="primary" onClick={() => void run.run(async () => { await api.patch(`/survey/paragraphs/${p.id}`, { action: "accept" }); paras.reload(); })}>Accept</Button>
+frontend\src\pages\SurveyPipeline.tsx:174: <Button onClick={() => void run.run(async () => { await api.patch(`/survey/paragraphs/${p.id}`, { action: "edit", edited_text: editMap[p.id] ?? p.effective_text }); paras.reload(); })}>Save edit</Button>
+frontend\src\pages\SurveyPipeline.tsx:175: <Button variant="danger" onClick={() => void run.run(async () => { await api.patch(`/survey/paragraphs/${p.id}`, { action: "reject" }); paras.reload(); })}>Reject</Button>
+frontend\src\pages\SurveyPipeline.tsx:179: {cpBox("Accept Survey (CP8)", async () => { await api.post(`/projects/${pid}/survey/accept`, { rationale }); setRationale(""); toast("CP8 completed"); })}
+frontend\src\pages\Threads.tsx:19: const res = useApi((s) => api.get<Thread[]>("/threads", s), []);
+frontend\src\pages\Threads.tsx:27: const t = await api.post<Thread>("/threads", { project_id: scope === "all" ? project.id : scope, title: "New thread" });
+frontend\src\pages\Threads.tsx:31: try { await api.patch(`/threads/${t.id}`, { starred: !t.starred }); res.reload(); } catch (e) { toast((e as Error).message, "error"); }
+frontend\src\pages\Threads.tsx:96: const res = useApi((s) => api.get<Thread>(`/threads/${tid}`, s), [tid]);
+frontend\src\pages\Threads.tsx:113: const out = await api.post<{ user: Message; assistant: Message }>(`/threads/${tid}/messages`, { content, reading_mode: reading });
+frontend\src\pages\Threads.tsx:124: const del = useAction(async () => { await api.del(`/threads/${tid}`); toast("Thread deleted"); nav("/threads"); });
+frontend\src\pages\Topics.tsx:35: const topicsRes = useApi((s) => api.get<TopicRow[]>(`/projects/${pid}/topics`, s), [pid], pid > 0);
+frontend\src\pages\Topics.tsx:36: const matrixRes = useApi((s) => api.get<MatrixData>(`/projects/${pid}/topics/matrix`, s), [pid], pid > 0);
+frontend\src\pages\Topics.tsx:45: const res = await api.post<{ status: string; message?: string; created_count?: number }>(`/projects/${pid}/topics/generate`);
+frontend\src\pages\Topics.tsx:57: await api.patch(`/topics/${id}`, patch);
+frontend\src\pages\Topics.tsx:63: await api.post(`/projects/${pid}/topics/criteria`, { name: critName.trim(), weight: Number(critWeight) });
+frontend\src\pages\Topics.tsx:69: const pw = await api.post<{ closest: unknown[] }>(`/topics/${id}/prior-work`);
+frontend\src\pages\Topics.tsx:76: await api.post(`/projects/${pid}/topics/${selectedId}/select`, { rationale: rationale.trim() });
+frontend\src\pages\Upload.tsx:26: const out = await api.upload<{ papers: Paper[]; rejected: Rejected[] }>(`/projects/${pid}/papers`, form);
+frontend\src\pages\Upload.tsx:39: const retry = async (id: number) => { await api.post(`/papers/${id}/retry`); refreshJobs(); };
+frontend\src\pages\Viewer.tsx:45: const paper = useApi((s) => api.get<Paper>(`/papers/${pid}`, s), [pid], Number.isFinite(pid));
+frontend\src\pages\Viewer.tsx:46: const pages = useApi((s) => api.get<PageText[]>(`/papers/${pid}/pages`, s), [pid], Number.isFinite(pid));
+frontend\src\pages\Viewer.tsx:47: const fields = useApi((s) => api.get<PaperFields>(`/papers/${pid}/fields`, s), [pid], tab === "fields" || tab === "evidence");
+frontend\src\pages\Viewer.tsx:48: const repro = useApi((s) => api.get<ReproResponse>(`/papers/${pid}/reproducibility`, s), [pid], tab === "checklist");
+frontend\src\pages\Workflow.tsx:15: const wf = useApi((s) => api.get<WorkflowState>(`/projects/${pid}/workflow`, s), [pid], pid > 0);
+frontend\src\pages\Workflow.tsx:21: const next = await api.post<WorkflowState>(`/projects/${pid}/workflow/checkpoints/${key}`, {

@@ -92,7 +92,13 @@ def get_settings_api(db: Session = Depends(get_db)) -> dict[str, Any]:
 
 @router.put("/settings")
 def put_settings(body: SettingsIn, db: Session = Depends(get_db)) -> dict[str, Any]:
+    from ..services import embeddings
+
+    prev_prov, prev_mod = embeddings.active_embedder(db)
     out = settings_store.update(db, body.model_dump(exclude_none=True))
+    new_prov, new_mod = embeddings.active_embedder(db)
+    if (prev_prov, prev_mod) != (new_prov, new_mod):
+        embeddings.mark_stale_for_embedder(db, new_prov, new_mod)
     VECTOR_CACHE.bump()
     return out
 
