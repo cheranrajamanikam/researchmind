@@ -27,6 +27,9 @@ class Project(Base):
     name: Mapped[str] = mapped_column(String(200))
     question: Mapped[str] = mapped_column(Text, default="")
     think_first: Mapped[bool] = mapped_column(Boolean, default=False)
+    local_only: Mapped[bool] = mapped_column(Boolean, default=False)
+    workflow_state: Mapped[str] = mapped_column(String(40), default="draft_brief")
+    workflow_version: Mapped[int] = mapped_column(Integer, default=1)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
     papers: Mapped[list[Paper]] = relationship(back_populates="project", cascade="all, delete-orphan")
@@ -78,7 +81,9 @@ class Chunk(Base):
     idx: Mapped[int] = mapped_column(Integer)
     text: Mapped[str] = mapped_column(Text)
     embedding: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)  # float32 array
+    embedding_provider: Mapped[str | None] = mapped_column(String(40), nullable=True)
     embedding_model: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    embedding_stale: Mapped[bool] = mapped_column(Boolean, default=False)
     paper: Mapped[Paper] = relationship(back_populates="chunks")
 
 
@@ -214,6 +219,10 @@ class Decision(Base):
     dataset: Mapped[str] = mapped_column(String(200), default="")
     metric: Mapped[str] = mapped_column(String(120), default="")
     evidence: Mapped[list] = mapped_column(JSON, default=list)  # [{paper_id, page, quote}]
+    checkpoint_key: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    artifact_type: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    artifact_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    actor: Mapped[str] = mapped_column(String(120), default="local_user")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     alerts: Mapped[list[DecisionAlert]] = relationship(back_populates="decision", cascade="all, delete-orphan")
 
@@ -264,8 +273,62 @@ class ProvEvent(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class WorkflowTransition(Base):
+    __tablename__ = "workflow_transitions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    from_state: Mapped[str] = mapped_column(String(40))
+    to_state: Mapped[str] = mapped_column(String(40))
+    checkpoint_key: Mapped[str] = mapped_column(String(60))
+    artifact_type: Mapped[str] = mapped_column(String(60), default="")
+    artifact_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    decision_id: Mapped[int | None] = mapped_column(ForeignKey("decisions.id", ondelete="SET NULL"), nullable=True)
+    actor: Mapped[str] = mapped_column(String(120), default="local_user")
+    rationale: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class LLMCall(Base):
+    __tablename__ = "llm_calls"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int | None] = mapped_column(ForeignKey("projects.id", ondelete="SET NULL"), nullable=True, index=True)
+    provider: Mapped[str] = mapped_column(String(40), index=True)
+    model: Mapped[str] = mapped_column(String(120), default="")
+    task: Mapped[str] = mapped_column(String(60), default="general")
+    chunk_ids: Mapped[list] = mapped_column(JSON, default=list)
+    input_hashes: Mapped[list] = mapped_column(JSON, default=list)
+    prompt_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    output_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    latency_ms: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(32), default="ok")
+    error_code: Mapped[str] = mapped_column(String(60), default="")
+    prompt_debug: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class Job(Base):
+    __tablename__ = "jobs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int | None] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=True, index=True)
+    job_type: Mapped[str] = mapped_column(String(60))
+    title: Mapped[str] = mapped_column(String(300), default="")
+    idempotency_key: Mapped[str | None] = mapped_column(String(160), nullable=True, index=True)
+    # queued | running | succeeded | failed | cancelled
+    state: Mapped[str] = mapped_column(String(24), default="queued", index=True)
+    progress: Mapped[int] = mapped_column(Integer, default=0)
+    stage: Mapped[str] = mapped_column(String(120), default="Queued")
+    detail: Mapped[str] = mapped_column(Text, default="")
+    error: Mapped[str] = mapped_column(Text, default="")
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    result: Mapped[dict] = mapped_column(JSON, default=dict)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    cancel_requested: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
 __all__ = [
     "AppSetting", "Chunk", "Decision", "DecisionAlert", "EvalQuestion", "EvalRun", "ExtractedField", "Float",
-    "Message", "Page", "Paper", "Prediction", "Project", "ProvDocument", "ProvEvent", "ReadingItem", "ResultRow",
-    "SearchReceipt", "Thread", "User", "utcnow",
+    "Job", "LLMCall", "Message", "Page", "Paper", "Prediction", "Project", "ProvDocument", "ProvEvent", "ReadingItem",
+    "ResultRow", "SearchReceipt", "Thread", "User", "WorkflowTransition", "utcnow",
 ]

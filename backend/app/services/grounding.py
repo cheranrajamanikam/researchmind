@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..models import Paper
+from .llm.base import delimit_untrusted, system_with_untrusted_guard
 from .ollama import LLMClient, OllamaError, OllamaUnavailable, parse_json_object
 from .retrieval import Hit, RetrievalResult, search
 from .text import best_quote, content_terms
@@ -174,14 +175,15 @@ def answer_question(
         meta["took_s"] = round(time.time() - t0, 2)
         return AnswerResult("reading", text, cites, meta)
 
-    excerpt_block = "\n\n".join(f"[{i}] {h.text}" for i, h in enumerate(good, start=1))
+    excerpt_block = "\n\n".join(delimit_untrusted(f"Excerpt {i}", f"[{i}] {h.text}") for i, h in enumerate(good, start=1))
     user_prompt = f"Question: {question}\n\nExcerpts:\n{excerpt_block}"
+    sys_prompt = system_with_untrusted_guard(SYSTEM_PROMPT)
     if llm is None:
         return _offline(good, papers, terms, meta, t0)
     parsed: tuple[bool, str, list[int]] | None = None
     try:
         for attempt in range(2):
-            raw = llm.chat_json(SYSTEM_PROMPT, user_prompt if attempt == 0 else user_prompt + "\n\nReturn valid JSON only.", ANSWER_SCHEMA)
+            raw = llm.chat_json(sys_prompt, user_prompt if attempt == 0 else user_prompt + "\n\nReturn valid JSON only.", ANSWER_SCHEMA)
             parsed = parse_model_answer(raw, len(good))
             if parsed:
                 break
@@ -190,8 +192,17 @@ def answer_question(
     except OllamaError as e:
         meta["error"] = str(e)
         return _offline(good, papers, terms, meta, t0, reason=str(e))
+    except Exception as e:
+        from .llm.errors import LLMError
 
-    meta["model"] = llm.answer_model
+        if isinstance(e, LLMError):
+            meta["error"] = e.message
+            meta["error_code"] = e.code
+            return _offline(good, papers, terms, meta, t0, reason=e.message)
+        raise
+
+    meta["provider"] = getattr(llm, "last_provider", None) or getattr(llm, "name", "ollama")
+    meta["model"] = getattr(llm, "last_model", None) or llm.answer_model
     meta["took_s"] = round(time.time() - t0, 2)
     if not parsed:
         meta["error"] = "The model did not return a usable answer."

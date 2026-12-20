@@ -25,6 +25,9 @@ export interface Project {
   name: string;
   question: string;
   think_first: boolean;
+  local_only: boolean;
+  workflow_state: string;
+  workflow_version: number;
   paper_count: number;
   thread_count: number;
   created_at: string;
@@ -70,12 +73,65 @@ export interface Thread {
 }
 
 export interface AppSettings {
+  llm_provider: "ollama" | "gemini";
+  task_providers: Record<string, string>;
   ollama_url: string;
   answer_model: string;
   embed_model: string;
+  gemini_model: string;
+  gemini_embed_model: string;
+  cloud_enabled: boolean;
   online_discovery: boolean;
+  pdf_fetch: boolean;
+  contact_email: string;
+  debug_log_prompts: boolean;
   think_first_default: boolean;
   tolerance: number;
+  allow_fallback_to_local: boolean;
+}
+
+export interface ProviderInfo {
+  active_provider: string;
+  task_providers: Record<string, string>;
+  cloud_enabled: boolean;
+  online_discovery: boolean;
+  pdf_fetch: boolean;
+  providers: {
+    ollama: { name: string; reachable: boolean; version: string | null; models: string[]; answer_model: string; embed_model: string; error: string | null };
+    gemini: { name: string; configured: boolean; key_masked: string | null; key_source: string; keyring_available: boolean; answer_model: string; embed_model: string; sdk_installed: boolean; cloud_enabled: boolean };
+  };
+}
+
+export interface WorkflowCheckpoint {
+  key: string; order: number; label: string; description: string; artifact_type: string;
+  from_state: string; to_state: string; status: "completed" | "available" | "locked";
+  decision_id: number | null; completed_at: string | null; actor: string | null;
+  artifact_version: number | null; rationale: string;
+}
+
+export interface WorkflowState {
+  project_id: number; state: string; version: number; next_checkpoint: string | null;
+  checkpoints: WorkflowCheckpoint[];
+  transitions: { id: number; from_state: string; to_state: string; checkpoint_key: string; artifact_type: string; artifact_version: number | null; decision_id: number | null; actor: string; rationale: string; created_at: string }[];
+}
+
+export interface QueueJob {
+  id: number; project_id: number | null; job_type: string; title: string;
+  state: "queued" | "running" | "succeeded" | "failed" | "cancelled";
+  progress: number; stage: string; detail: string; error: string;
+  result: Record<string, unknown>; attempts: number; cancel_requested: boolean;
+  created_at: string | null; updated_at: string | null;
+}
+
+export interface LLMCallRow {
+  id: number; project_id: number | null; provider: string; model: string; task: string;
+  chunk_ids: number[]; input_hashes: string[]; prompt_tokens: number | null; output_tokens: number | null;
+  latency_ms: number; status: string; error_code: string; created_at: string | null;
+}
+
+export interface EmbeddingStatus {
+  provider: string; model: string; total_chunks: number; embedded_chunks: number;
+  current_chunks: number; stale_chunks: number; needs_reembed: boolean;
 }
 
 export interface OllamaStatus {

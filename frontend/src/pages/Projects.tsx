@@ -130,7 +130,21 @@ export function ProjectDetail() {
                 <section className="panel panel--span2">
                   <div className="section-head"><div><h2>Research question</h2><p>{project.question ? "Your own words" : "Not set yet"}</p></div><Button onClick={() => setEditing(true)}>Edit</Button></div>
                   <div className="research-question">{project.question || "Write the question this project is trying to answer."}</div>
-                  <div className="chip-row"><Pill tone={project.think_first ? "teal" : "neutral"}>{project.think_first ? "Think-first on" : "Think-first off"}</Pill></div>
+                  <div className="chip-row" style={{ alignItems: "center", gap: 12 }}>
+                    <Pill tone={project.think_first ? "teal" : "neutral"}>{project.think_first ? "Think-first on" : "Think-first off"}</Pill>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, cursor: "pointer" }}>
+                      <input
+                        type="checkbox"
+                        checked={!!project.local_only}
+                        aria-label="Keep this project local-only"
+                        onChange={(e) => {
+                          const val = e.target.checked;
+                          api.patch(`/projects/${pid}`, { local_only: val }).then(() => { void refreshProjects(); toast(val ? "Project locked to local-only" : "Project allows configured cloud tasks"); }).catch((err) => toast((err as Error).message, "error"));
+                        }}
+                      />
+                      <span>Local-only (block cloud LLM for this project)</span>
+                    </label>
+                  </div>
                 </section>
                 <section className="panel">
                   <div className="section-head"><div><h2>Project health</h2><p>Extraction review</p></div></div>

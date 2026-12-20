@@ -24,6 +24,7 @@ class ProjectPatch(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     question: str | None = Field(default=None, max_length=2000)
     think_first: bool | None = None
+    local_only: bool | None = None
 
 
 class SearchIn(BaseModel):
@@ -55,12 +56,21 @@ class CopilotIn(BaseModel):
 
 
 class SettingsIn(BaseModel):
+    llm_provider: Literal["ollama", "gemini"] | None = None
+    task_providers: dict[str, str] | None = None
     ollama_url: str | None = Field(default=None, max_length=300)
     answer_model: str | None = Field(default=None, max_length=120)
     embed_model: str | None = Field(default=None, max_length=120)
+    gemini_model: str | None = Field(default=None, max_length=120)
+    gemini_embed_model: str | None = Field(default=None, max_length=120)
+    cloud_enabled: bool | None = None
     online_discovery: bool | None = None
+    pdf_fetch: bool | None = None
+    contact_email: str | None = Field(default=None, max_length=200)
+    debug_log_prompts: bool | None = None
     think_first_default: bool | None = None
     tolerance: int | None = Field(default=None, ge=0, le=20)
+    allow_fallback_to_local: bool | None = None
 
     @field_validator("ollama_url")
     @classmethod

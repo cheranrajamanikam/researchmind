@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from ..models import ExtractedField, Page, Paper, ResultRow, utcnow
 from .llm import get_llm
+from .llm.base import delimit_untrusted, system_with_untrusted_guard
 from .ollama import LLMClient, OllamaError, OllamaUnavailable, parse_json_object
 from .results import DATASET_LEXICON, METRIC_WORDS, Claim, norm_dataset, norm_method, norm_metric, parse_paper_claims, split_sentences
 from .text import coverage, content_terms, tokens
@@ -211,10 +212,11 @@ def pass_b(llm: LLMClient, pages: list[str]) -> dict[str, dict[str, Any]]:
         used += len(chunk)
         if used >= budget:
             break
-    prompt = "\n\n".join(parts)
+    prompt = delimit_untrusted("paper_pages", "\n\n".join(parts))
+    sys_prompt = system_with_untrusted_guard(PASS_B_SYSTEM)
     obj = None
     for attempt in range(2):
-        raw = llm.chat_json(PASS_B_SYSTEM, prompt if attempt == 0 else prompt + "\n\nReturn valid JSON only.", PASS_B_SCHEMA)
+        raw = llm.chat_json(sys_prompt, prompt if attempt == 0 else prompt + "\n\nReturn valid JSON only.", PASS_B_SCHEMA)
         obj = parse_json_object(raw)
         if obj is not None:
             break

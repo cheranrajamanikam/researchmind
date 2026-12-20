@@ -7,6 +7,7 @@ export interface NavGroup { label: string; items: NavItem[] }
 export const NAV_GROUPS: NavGroup[] = [
   { label: "Workspace", items: [
     { id: "overview", path: "/", icon: "home", label: "Overview" },
+    { id: "workflow", path: "/workflow", icon: "check", label: "Workflow" },
     { id: "library", path: "/papers", icon: "book", label: "Papers" },
     { id: "search", path: "/search", icon: "search", label: "Search" },
     { id: "upload", path: "/upload", icon: "upload", label: "Add papers" },

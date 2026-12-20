@@ -27,6 +27,7 @@ import GapMap from "@/pages/GapMap";
 import PredictionGate from "@/pages/PredictionGate";
 import DecisionLog from "@/pages/DecisionLog";
 import Provenance from "@/pages/Provenance";
+import Workflow from "@/pages/Workflow";
 
 export default function App() {
   const { phase } = useApp();
@@ -41,6 +42,7 @@ export default function App() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<Overview />} />
+        <Route path="workflow" element={<Workflow />} />
         <Route path="papers" element={<Library />} />
         <Route path="papers/:id" element={<Viewer />} />
         <Route path="upload" element={<Upload />} />
