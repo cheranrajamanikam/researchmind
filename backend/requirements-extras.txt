@@ -1,0 +1,36 @@
+# Optional ResearchMind extras. The app starts with ONLY backend/requirements.txt.
+# Install selectively or all together: pip install -r backend/requirements-extras.txt
+
+# Cloud LLM (Gemini) — opt-in only, off by default
+google-genai>=3.8.0
+
+# OS keyring for Gemini API key storage (falls back to data/.gemini_key with 0600 perms)
+keyring>=25.0.0
+
+# Retries & backoff helpers
+tenacity>=9.0.0
+
+# Taxonomy JSON Schema validation
+jsonschema>=4.22.0
+
+# Literature graph semantic clustering
+scikit-learn>=1.5.0
+
+# DOCX manuscript export and draft citation checker
+python-docx>=1.1.0
+
+# Optional background job queue backend (in-process thread pool is the default)
+huey>=2.5.0
+
+# Test / evaluation / E2E extras (also see requirements-dev.txt)
+respx>=0.21.0
+pytest-cov>=5.0.0
+playwright>=1.48.0
+
+# Heavy / specialized optional extras (install individually as needed):
+# sqlite-vec>=0.1.6           # Native vector ANN index (in-memory NumPy cosine fallback works out of the box)
+# sentence-transformers>=3.0  # Cross-encoder claim verifier / reranker
+# umap-learn>=0.5.6           # Graph dimensionality reduction
+# hdbscan>=0.8.33             # Density-based graph clustering
+# ocrmypdf>=16.0              # OCR for scanned PDFs
+# pymupdf4llm>=0.0.17         # Layout-aware PDF parser

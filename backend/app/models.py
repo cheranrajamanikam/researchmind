@@ -327,8 +327,210 @@ class Job(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
 
+class UserTaxonomyNode(Base):
+    __tablename__ = "user_taxonomy_nodes"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    level: Mapped[str] = mapped_column(String(40))
+    parent_id: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    node_id: Mapped[str] = mapped_column(String(100))
+    label: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ResearchBrief(Base):
+    __tablename__ = "research_briefs"
+    __table_args__ = (UniqueConstraint("project_id", "version", name="uq_brief_project_version"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(24), default="draft")
+    interdisciplinary: Mapped[bool] = mapped_column(Boolean, default=False)
+    domains: Mapped[list] = mapped_column(JSON, default=list)
+    selections: Mapped[dict] = mapped_column(JSON, default=dict)
+    constraints: Mapped[dict] = mapped_column(JSON, default=dict)
+    skipped: Mapped[list] = mapped_column(JSON, default=list)
+    summary_notes: Mapped[str] = mapped_column(Text, default="")
+    decision_id: Mapped[int | None] = mapped_column(ForeignKey("decisions.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class TopicCandidate(Base):
+    __tablename__ = "topic_candidates"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(300))
+    framing: Mapped[str] = mapped_column(Text, default="")
+    existing_work: Mapped[str] = mapped_column(Text, default="")
+    open_gap: Mapped[str] = mapped_column(Text, default="")
+    evidence: Mapped[list] = mapped_column(JSON, default=list)
+    evidence_status: Mapped[str] = mapped_column(String(32), default="insufficient evidence")
+    feasibility: Mapped[dict] = mapped_column(JSON, default=dict)
+    risks: Mapped[list] = mapped_column(JSON, default=list)
+    user_scores: Mapped[dict] = mapped_column(JSON, default=dict)
+    prior_work_summary: Mapped[dict] = mapped_column(JSON, default=dict)
+    status: Mapped[str] = mapped_column(String(24), default="candidate", index=True)
+    rejection_reason: Mapped[str] = mapped_column(Text, default="")
+    norm_key: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class TopicCriterion(Base):
+    __tablename__ = "topic_criteria"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    weight: Mapped[float] = mapped_column(Float, default=1.0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SearchPlan(Base):
+    __tablename__ = "search_plans"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    queries: Mapped[list] = mapped_column(JSON, default=list)
+    sources: Mapped[list] = mapped_column(JSON, default=list)
+    status: Mapped[str] = mapped_column(String(24), default="draft")
+    receipt_id: Mapped[int | None] = mapped_column(ForeignKey("search_receipts.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class ScreeningItem(Base):
+    __tablename__ = "screening_items"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(500))
+    authors: Mapped[str] = mapped_column(String(500), default="")
+    year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    doi: Mapped[str] = mapped_column(String(200), default="")
+    url: Mapped[str] = mapped_column(String(600), default="")
+    oa_pdf_url: Mapped[str] = mapped_column(String(600), default="")
+    source: Mapped[str] = mapped_column(String(60), default="")
+    abstract: Mapped[str] = mapped_column(Text, default="")
+    paper_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    ai_suggestion: Mapped[str] = mapped_column(String(16), default="maybe")
+    ai_reason_quote: Mapped[str] = mapped_column(Text, default="")
+    decision: Mapped[str] = mapped_column(String(16), default="pending")
+    exclude_reason: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class AcquisitionAttempt(Base):
+    __tablename__ = "acquisition_attempts"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    screening_item_id: Mapped[int | None] = mapped_column(ForeignKey("screening_items.id", ondelete="SET NULL"), nullable=True)
+    url: Mapped[str] = mapped_column(String(600), default="")
+    status: Mapped[str] = mapped_column(String(24))
+    reason: Mapped[str] = mapped_column(Text, default="")
+    paper_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class PaperCard(Base):
+    __tablename__ = "paper_cards"
+    __table_args__ = (UniqueConstraint("project_id", "paper_id", name="uq_paper_card_proj_paper"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    paper_id: Mapped[int] = mapped_column(ForeignKey("papers.id", ondelete="CASCADE"))
+    fields: Mapped[dict] = mapped_column(JSON, default=dict)
+    spot_checked: Mapped[bool] = mapped_column(Boolean, default=False)
+    agreed: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class SurveyOutline(Base):
+    __tablename__ = "survey_outlines"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    sections: Mapped[list] = mapped_column(JSON, default=list)
+    status: Mapped[str] = mapped_column(String(24), default="draft")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class SurveyParagraph(Base):
+    __tablename__ = "survey_paragraphs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    section_id: Mapped[str] = mapped_column(String(80))
+    section_title: Mapped[str] = mapped_column(String(200))
+    order_idx: Mapped[int] = mapped_column(Integer, default=0)
+    draft_text: Mapped[str] = mapped_column(Text)
+    edited_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    citations: Mapped[list] = mapped_column(JSON, default=list)
+    unsupported_flags: Mapped[list] = mapped_column(JSON, default=list)
+    provider: Mapped[str] = mapped_column(String(40), default="ollama")
+    model: Mapped[str] = mapped_column(String(120), default="")
+    status: Mapped[str] = mapped_column(String(24), default="suggested")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class GraphCluster(Base):
+    __tablename__ = "graph_clusters"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    cluster_idx: Mapped[int] = mapped_column(Integer)
+    label: Mapped[str] = mapped_column(String(200))
+    color: Mapped[str] = mapped_column(String(24), default="#2f6f68")
+    paper_ids: Mapped[list] = mapped_column(JSON, default=list)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class GraphEdge(Base):
+    __tablename__ = "graph_edges"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    layer: Mapped[str] = mapped_column(String(24), index=True)
+    source_id: Mapped[str] = mapped_column(String(120))
+    target_id: Mapped[str] = mapped_column(String(120))
+    relation: Mapped[str] = mapped_column(String(120), default="")
+    paper_id: Mapped[int | None] = mapped_column(ForeignKey("papers.id", ondelete="CASCADE"), nullable=True)
+    page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    quote: Mapped[str] = mapped_column(Text, default="")
+    weight: Mapped[float] = mapped_column(Float, default=1.0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ManuscriptParagraph(Base):
+    __tablename__ = "manuscript_paragraphs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    section_title: Mapped[str] = mapped_column(String(200), default="Introduction")
+    order_idx: Mapped[int] = mapped_column(Integer, default=0)
+    text: Mapped[str] = mapped_column(Text)
+    origin: Mapped[str] = mapped_column(String(32), default="human")
+    provider: Mapped[str] = mapped_column(String(40), default="human")
+    model: Mapped[str] = mapped_column(String(120), default="")
+    chunk_ids: Mapped[list] = mapped_column(JSON, default=list)
+    source_survey_id: Mapped[int | None] = mapped_column(ForeignKey("survey_paragraphs.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class AuthorshipLedgerEntry(Base):
+    __tablename__ = "authorship_ledger"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    paragraph_id: Mapped[int] = mapped_column(ForeignKey("manuscript_paragraphs.id", ondelete="CASCADE"))
+    origin: Mapped[str] = mapped_column(String(32))
+    provider: Mapped[str] = mapped_column(String(40), default="human")
+    model: Mapped[str] = mapped_column(String(120), default="")
+    chunk_ids: Mapped[list] = mapped_column(JSON, default=list)
+    words: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 __all__ = [
-    "AppSetting", "Chunk", "Decision", "DecisionAlert", "EvalQuestion", "EvalRun", "ExtractedField", "Float",
-    "Job", "LLMCall", "Message", "Page", "Paper", "Prediction", "Project", "ProvDocument", "ProvEvent", "ReadingItem",
-    "ResultRow", "SearchReceipt", "Thread", "User", "WorkflowTransition", "utcnow",
+    "AcquisitionAttempt", "AppSetting", "AuthorshipLedgerEntry", "Chunk", "Decision", "DecisionAlert",
+    "EvalQuestion", "EvalRun", "ExtractedField", "Float", "GraphCluster", "GraphEdge", "Job", "LLMCall",
+    "ManuscriptParagraph", "Message", "Page", "Paper", "PaperCard", "Prediction", "Project", "ProvDocument",
+    "ProvEvent", "ReadingItem", "ResearchBrief", "ResultRow", "ScreeningItem", "SearchPlan", "SearchReceipt",
+    "SurveyOutline", "SurveyParagraph", "Thread", "TopicCandidate", "TopicCriterion", "User", "UserTaxonomyNode",
+    "WorkflowTransition", "utcnow",
 ]

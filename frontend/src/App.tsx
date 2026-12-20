@@ -28,6 +28,12 @@ import PredictionGate from "@/pages/PredictionGate";
 import DecisionLog from "@/pages/DecisionLog";
 import Provenance from "@/pages/Provenance";
 import Workflow from "@/pages/Workflow";
+import ResearchBrief from "@/pages/ResearchBrief";
+import Topics from "@/pages/Topics";
+import SurveyPipeline from "@/pages/SurveyPipeline";
+import LiteratureGraph from "@/pages/LiteratureGraph";
+import Manuscript from "@/pages/Manuscript";
+import Diagnostics from "@/pages/Diagnostics";
 
 export default function App() {
   const { phase } = useApp();
@@ -43,6 +49,12 @@ export default function App() {
       <Route element={<AppShell />}>
         <Route index element={<Overview />} />
         <Route path="workflow" element={<Workflow />} />
+        <Route path="brief" element={<ResearchBrief />} />
+        <Route path="topics" element={<Topics />} />
+        <Route path="survey" element={<SurveyPipeline />} />
+        <Route path="graph" element={<LiteratureGraph />} />
+        <Route path="manuscript" element={<Manuscript />} />
+        <Route path="diagnostics" element={<Diagnostics />} />
         <Route path="papers" element={<Library />} />
         <Route path="papers/:id" element={<Viewer />} />
         <Route path="upload" element={<Upload />} />

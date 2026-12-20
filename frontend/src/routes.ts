@@ -5,9 +5,16 @@ export interface NavItem { id: string; path: string; icon: IconName; label: stri
 export interface NavGroup { label: string; items: NavItem[] }
 
 export const NAV_GROUPS: NavGroup[] = [
+  { label: "Paper Journey", items: [
+    { id: "workflow", path: "/workflow", icon: "check", label: "Workflow" },
+    { id: "brief", path: "/brief", icon: "file", label: "Research Brief" },
+    { id: "topics", path: "/topics", icon: "grid", label: "Topics" },
+    { id: "survey", path: "/survey", icon: "list", label: "Survey Pipeline" },
+    { id: "graph", path: "/graph", icon: "grid", label: "Literature Graph" },
+    { id: "manuscript", path: "/manuscript", icon: "file", label: "Manuscript" },
+  ] },
   { label: "Workspace", items: [
     { id: "overview", path: "/", icon: "home", label: "Overview" },
-    { id: "workflow", path: "/workflow", icon: "check", label: "Workflow" },
     { id: "library", path: "/papers", icon: "book", label: "Papers" },
     { id: "search", path: "/search", icon: "search", label: "Search" },
     { id: "upload", path: "/upload", icon: "upload", label: "Add papers" },
@@ -39,6 +46,7 @@ export const NAV_GROUPS: NavGroup[] = [
     { id: "prediction", path: "/prediction", icon: "help", label: "Prediction gate" },
     { id: "decisions", path: "/decisions", icon: "clock", label: "Decision log" },
     { id: "provenance", path: "/provenance", icon: "file", label: "Provenance log" },
+    { id: "diagnostics", path: "/diagnostics", icon: "settings", label: "Diagnostics" },
   ] },
 ];
 
