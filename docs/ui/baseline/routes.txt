@@ -1,0 +1,36 @@
+﻿<Route element={<AppShell />}>
+<Route index element={<Overview />} />
+<Route path="workflow" element={<Workflow />} />
+<Route path="brief" element={<ResearchBrief />} />
+<Route path="topics" element={<Topics />} />
+<Route path="survey" element={<SurveyPipeline />} />
+<Route path="graph" element={<LiteratureGraph />} />
+<Route path="manuscript" element={<Manuscript />} />
+<Route path="diagnostics" element={<Diagnostics />} />
+<Route path="papers" element={<Library />} />
+<Route path="papers/:id" element={<Viewer />} />
+<Route path="upload" element={<Upload />} />
+<Route path="search" element={<Search />} />
+<Route path="projects" element={<Projects />} />
+<Route path="projects/:id" element={<ProjectDetail />} />
+<Route path="threads" element={<Threads />} />
+<Route path="threads/:id" element={<ThreadDetail />} />
+<Route path="evaluation" element={<Evaluation />} />
+<Route path="references" element={<FindReferences />} />
+<Route path="reading" element={<ReadingList />} />
+<Route path="receipts" element={<Receipts />} />
+<Route path="receipts/:id" element={<ReceiptDetail />} />
+<Route path="extraction" element={<ExtractionReview />} />
+<Route path="diff" element={<PaperDiff />} />
+<Route path="contradictions" element={<Contradictions />} />
+<Route path="numeric" element={<NumericConsistency />} />
+<Route path="reproducibility" element={<Reproducibility />} />
+<Route path="overclaim" element={<Overclaim />} />
+<Route path="audit" element={<CitationAudit />} />
+<Route path="prior-work" element={<PriorWork />} />
+<Route path="gaps" element={<GapMap />} />
+<Route path="prediction" element={<PredictionGate />} />
+<Route path="decisions" element={<DecisionLog />} />
+<Route path="provenance" element={<Provenance />} />
+<Route path="settings" element={<Settings />} />
+<Route path="*" element={<Navigate to="/" replace />} />

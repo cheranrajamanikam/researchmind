@@ -1,0 +1,15 @@
+﻿[  ok  ] Python 3.11.9
+[  ok  ] Python packages installed
+[  ok  ] Node v24.9.0
+[  ok  ] frontend is built
+[  ok  ] data folder is writable: C:\Users\chera\Downloads\ResearchMind-final\researchmind\data
+[  ok  ] database ready (sqlite, integrity=ok)
+[  ok  ] migration head: 0008
+[  ok  ] flags: llm_provider=ollama cloud=False online_discovery=False pdf_fetch=False
+[  ok  ] Gemini key: not configured
+[  ok  ] google-genai SDK: 3.12.0
+[  ok  ] extras installed: keyring=25.7.0, tenacity=9.1.4, jsonschema=4.26.0, scikit-learn=1.9.1, python-docx=1.2.0, huey=3.5.5
+[ warn ] extras missing (optional): sqlite-vec, sentence-transformers, ocrmypdf
+[ warn ] Ollama not reachable at http://localhost:11434 (Cannot reach Ollama at http://localhost:11434 (ConnectError).). Keyword search still works; start Ollama for answers and semantic search.
+
+All good.
