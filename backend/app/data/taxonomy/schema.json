@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchMind Taxonomy",
+  "type": "object",
+  "required": ["version", "domains", "constraints"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "domains": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "subfields", "problem_types", "modalities"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+          "label": { "type": "string", "minLength": 1 },
+          "subfields": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["id", "label"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "problem_types": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+          "modalities": { "type": "array", "minItems": 2, "items": { "type": "string" } }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["target_venues", "compute_budgets", "languages", "ethics_options"],
+      "properties": {
+        "target_venues": { "type": "array", "items": { "type": "string" } },
+        "compute_budgets": { "type": "array", "items": { "type": "string" } },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "ethics_options": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

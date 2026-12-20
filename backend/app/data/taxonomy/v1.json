@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "domains": [
+    {
+      "id": "cs_ai",
+      "label": "Computer Science & AI",
+      "subfields": [
+        { "id": "nlp", "label": "Natural Language Processing" },
+        { "id": "cv", "label": "Computer Vision" },
+        { "id": "ml_theory", "label": "Machine Learning Theory" },
+        { "id": "rag_ir", "label": "Information Retrieval & RAG" },
+        { "id": "systems", "label": "Systems & Distributed Computing" },
+        { "id": "security", "label": "Security & Privacy" },
+        { "id": "hci", "label": "Human-Computer Interaction" }
+      ],
+      "problem_types": ["Benchmarking", "Method / Algorithm Design", "Empirical Study", "Systematic Survey", "Interpretability / Analysis", "Reproducibility Study"],
+      "modalities": ["Text / Documents", "Images / Video", "Tabular Data", "Graphs / Networks", "Code / Traces", "Multimodal"]
+    },
+    {
+      "id": "healthcare_med",
+      "label": "Healthcare & Medicine",
+      "subfields": [
+        { "id": "clinical_trials", "label": "Clinical Trials" },
+        { "id": "medical_imaging", "label": "Medical Imaging" },
+        { "id": "epidemiology", "label": "Epidemiology & Public Health" },
+        { "id": "informatics", "label": "Clinical Informatics & EHR" },
+        { "id": "pharmacology", "label": "Pharmacology & Therapeutics" }
+      ],
+      "problem_types": ["Diagnostic Modeling", "Treatment Efficacy", "Risk Stratification", "Systematic Review / Meta-Analysis", "Cohort / Observational Study"],
+      "modalities": ["EHR / Clinical Notes", "Radiology / Pathology Images", "Biosignals / Waveforms", "Survey / Cohort Records", "Lab Biomarkers"]
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering",
+      "subfields": [
+        { "id": "electrical", "label": "Electrical & Signal Processing" },
+        { "id": "mechanical", "label": "Mechanical & Robotics" },
+        { "id": "civil", "label": "Civil & Structural" },
+        { "id": "control", "label": "Control Systems" },
+        { "id": "manufacturing", "label": "Manufacturing & Materials Processing" }
+      ],
+      "problem_types": ["Simulation & Modeling", "Control / Optimization", "Hardware Prototyping", "Failure Analysis", "Benchmarking"],
+      "modalities": ["Time-Series Sensors", "CAD / 3D Meshes", "Simulation Outputs", "Experimental Measurements", "Video / Telemetry"]
+    },
+    {
+      "id": "physics",
+      "label": "Physics",
+      "subfields": [
+        { "id": "condensed_matter", "label": "Condensed Matter" },
+        { "id": "astrophysics", "label": "Astrophysics & Cosmology" },
+        { "id": "quantum", "label": "Quantum Information & Optics" },
+        { "id": "hep", "label": "High-Energy Physics" },
+        { "id": "biophysics", "label": "Biophysics" }
+      ],
+      "problem_types": ["Theoretical Derivation", "Numerical Simulation", "Experimental Measurement", "Data Reconstruction", "Parameter Estimation"],
+      "modalities": ["Spectra / Waveforms", "Event / Particle Logs", "Telescope Images", "Lattice / PDE Grids", "Tabular Constants"]
+    },
+    {
+      "id": "biology",
+      "label": "Biology & Life Sciences",
+      "subfields": [
+        { "id": "genomics", "label": "Genomics & Bioinformatics" },
+        { "id": "structural_bio", "label": "Structural & Molecular Biology" },
+        { "id": "neuroscience", "label": "Neuroscience" },
+        { "id": "ecology", "label": "Ecology & Evolution" },
+        { "id": "immunology", "label": "Immunology & Cell Biology" }
+      ],
+      "problem_types": ["Sequence Analysis", "Structure / Interaction Prediction", "Differential Expression", "Causal Pathway Study", "Literature Synthesis"],
+      "modalities": ["DNA / RNA / Protein Sequences", "3D Structures (PDB/mmCIF)", "Microscopy Images", "Single-Cell Matrices", "Field Observations"]
+    },
+    {
+      "id": "chemistry_materials",
+      "label": "Chemistry & Materials",
+      "subfields": [
+        { "id": "organic", "label": "Organic & Medicinal Chemistry" },
+        { "id": "computational_chem", "label": "Computational Chemistry" },
+        { "id": "polymers", "label": "Polymers & Soft Matter" },
+        { "id": "energy_materials", "label": "Batteries & Energy Materials" },
+        { "id": "catalysis", "label": "Catalysis & Surface Science" }
+      ],
+      "problem_types": ["Property Prediction", "Synthesis / Retrosynthesis", "Molecular Simulation (MD/DFT)", "Screening & Discovery", "Characterization"],
+      "modalities": ["SMILES / Molecular Graphs", "Spectroscopy (NMR/MS/IR)", "Crystal Structures", "Reaction Tables", "3D Conformers"]
+    },
+    {
+      "id": "social_science",
+      "label": "Social Science",
+      "subfields": [
+        { "id": "sociology", "label": "Sociology" },
+        { "id": "psychology", "label": "Psychology & Behavioral Science" },
+        { "id": "political_science", "label": "Political Science" },
+        { "id": "communication", "label": "Communication & Media Studies" }
+      ],
+      "problem_types": ["Survey / Questionnaire Study", "Causal Inference", "Qualitative Content Analysis", "Mixed-Methods Study", "Replication"],
+      "modalities": ["Survey Responses", "Interview Transcripts", "Social Media Text", "Administrative Records", "Longitudinal Panels"]
+    },
+    {
+      "id": "economics",
+      "label": "Economics & Finance",
+      "subfields": [
+        { "id": "macro", "label": "Macroeconomics" },
+        { "id": "micro", "label": "Microeconomics & Game Theory" },
+        { "id": "econometrics", "label": "Econometrics & Causal Inference" },
+        { "id": "finance", "label": "Asset Pricing & Market Microstructure" },
+        { "id": "development", "label": "Development Economics" }
+      ],
+      "problem_types": ["Causal Identification", "Forecasting", "Structural Modeling", "Policy Evaluation", "Meta-Analysis"],
+      "modalities": ["Panel / Time-Series Data", "Transaction Logs", "Central Bank / Census Data", "Text Filings & News", "Experimental Lab Data"]
+    },
+    {
+      "id": "law_policy",
+      "label": "Law & Public Policy",
+      "subfields": [
+        { "id": "tech_policy", "label": "AI & Technology Governance" },
+        { "id": "constitutional", "label": "Constitutional & Administrative Law" },
+        { "id": "international", "label": "International Law & Treaties" },
+        { "id": "health_policy", "label": "Health & Environmental Policy" }
+      ],
+      "problem_types": ["Doctrinal Analysis", "Comparative Regulatory Review", "Impact Assessment", "Case-Law Empirical Study", "Policy Design"],
+      "modalities": ["Statutes & Treaties", "Judicial Opinions", "Regulatory Filings", "Public Comments", "Policy Indicators"]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "subfields": [
+        { "id": "learning_science", "label": "Learning Sciences" },
+        { "id": "edtech", "label": "Educational Technology & AI Tutors" },
+        { "id": "assessment", "label": "Assessment & Psychometrics" },
+        { "id": "higher_ed", "label": "Higher Education & Curriculum" }
+      ],
+      "problem_types": ["Intervention Study", "Randomized Controlled Trial", "Assessment Validation", "Qualitative Case Study", "Scoping Review"],
+      "modalities": ["Student Scores / Logs", "Classroom Observations", "Surveys / Rubrics", "LMS Clickstreams", "Essays / Discourse"]
+    },
+    {
+      "id": "environment_climate",
+      "label": "Environment & Climate",
+      "subfields": [
+        { "id": "climate_modeling", "label": "Climate Modeling & Attribution" },
+        { "id": "remote_sensing", "label": "Remote Sensing & Earth Observation" },
+        { "id": "hydrology", "label": "Hydrology & Water Resources" },
+        { "id": "sustainability", "label": "Energy Systems & Sustainability" }
+      ],
+      "problem_types": ["Projection / Forecasting", "Attribution Analysis", "Spatial Mapping", "Life-Cycle Assessment", "Anomaly Detection"],
+      "modalities": ["Satellite Imagery", "Gridded Climate Reanalysis", "Station Time Series", "Geospatial Vectors", "Emission Inventories"]
+    },
+    {
+      "id": "humanities",
+      "label": "Humanities",
+      "subfields": [
+        { "id": "history", "label": "History & Historiography" },
+        { "id": "literature", "label": "Literature & Comparative Studies" },
+        { "id": "philosophy", "label": "Philosophy & Ethics" },
+        { "id": "linguistics", "label": "Theoretical & Historical Linguistics" },
+        { "id": "digital_humanities", "label": "Digital Humanities" }
+      ],
+      "problem_types": ["Close Reading & Interpretation", "Archival Analysis", "Conceptual Argument", "Corpus / Stylometric Analysis", "Critical Edition / Translation"],
+      "modalities": ["Historical Texts / Manuscripts", "Literary Corpora", "Inscriptions / Epigraphy", "Audio / Oral History", "Archival Images"]
+    }
+  ],
+  "constraints": {
+    "target_venues": ["Top-tier Conference (e.g. NeurIPS/ACL/CHI)", "Peer-reviewed Journal", "Workshop / Short Paper", "Preprint (arXiv/bioRxiv)", "Thesis / Dissertation", "Policy Report"],
+    "compute_budgets": ["Laptop / CPU only", "Single Consumer GPU", "Cloud / Cluster (Moderate)", "Large Cluster (High)", "Not applicable (Non-computational)"],
+    "languages": ["English", "Multilingual", "Non-English Primary"],
+    "ethics_options": ["No human subjects / public data only", "IRB / Ethics approval required", "IRB / Ethics approval obtained", "Sensitive / clinical data handling required", "Not yet determined"]
+  }
+}
