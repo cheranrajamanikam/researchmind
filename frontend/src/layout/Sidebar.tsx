@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { NAME, SHORT_MARK } from "@/brand";
 import { Icon } from "@/components/Icon";
 import { Pill } from "@/components/ui";
 import { useApp } from "@/context/AppContext";
@@ -16,7 +17,7 @@ export function Sidebar() {
   return (
     <aside className="sidebar" aria-label="Primary">
       <button type="button" className="brand" onClick={() => nav("/")}>
-        <span className="brand-mark">R</span><b>ResearchMind</b>
+        <span className="brand-mark">{SHORT_MARK}</span><b>{NAME}</b>
       </button>
 
       <div style={{ position: "relative" }}>

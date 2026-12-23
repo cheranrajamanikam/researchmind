@@ -1,0 +1,7 @@
+Backend pytest: 85 passed, 60 warnings (baseline verified via python run.py --test)
+Frontend vitest: 24 passed, 3 test files (baseline verified via python run.py --test)
+Frontend main build: dist/assets/index-BnuhLUGr.js 498.67 kB (gzip: 142.50 kB), dist/assets/index-5LAkapie.css 76.40 kB (gzip: 14.44 kB)
+Playwright legacy-baseline.spec.ts: 1 passed (37.6s), 30 screenshots saved to docs/ui/baseline/screenshots/
+Zero third-party requests: PASS
+OpenAPI schema snapshot: docs/ui/baseline/openapi.json
+Frontend API calls snapshot: docs/ui/baseline/frontend-api-calls.txt (158 call sites)

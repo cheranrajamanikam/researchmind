@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { NAME, SHORT_MARK } from "@/brand";
 import { api, setToken } from "@/api/client";
 import type { AppSettings, OllamaStatus } from "@/api/types";
 import { useAction } from "@/api/hooks";
@@ -10,7 +11,7 @@ import { useApp } from "@/context/AppContext";
 function Visual() {
   return (
     <>
-      <div className="login__brand"><div className="brand-mark">R</div><span>ResearchMind</span></div>
+      <div className="login__brand"><div className="brand-mark">{SHORT_MARK}</div><span>{NAME}</span></div>
       <div className="login__visual">
         <div className="quote-visual">
           <span>Evidence in view</span>
@@ -40,7 +41,7 @@ export function SignIn() {
             <input type="password" autoFocus autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
           {act.error && <p className="form-error" role="alert">{act.error}</p>}
-          <Button variant="primary" type="submit" disabled={act.busy || !password}>Open ResearchMind <Icon name="arrow" size={15} /></Button>
+          <Button variant="primary" type="submit" disabled={act.busy || !password}>Open {NAME} <Icon name="arrow" size={15} /></Button>
           <small className="login-note"><Icon name="archive" size={14} /> The password is checked on this device only.</small>
         </form>
       </main>
@@ -107,7 +108,7 @@ export function FirstRun() {
           <>
             <div className="step-count">STEP 2 OF 2</div>
             <h1>Connect local AI</h1>
-            <p>ResearchMind uses Ollama for private, on-device analysis.</p>
+            <p>{NAME} uses Ollama for private, on-device analysis.</p>
             {ollama?.reachable ? (
               <div className="connection-ok"><Icon name="check" /><div><b>Ollama is ready</b><span>{ollama.url} · version {ollama.version}</span></div></div>
             ) : (
@@ -132,7 +133,7 @@ export function FirstRun() {
               </p>
             )}
             {finish.error && <p className="form-error" role="alert">{finish.error}</p>}
-            <Button variant="primary" onClick={() => void finish.run()} disabled={finish.busy}>Open ResearchMind <Icon name="arrow" size={15} /></Button>
+            <Button variant="primary" onClick={() => void finish.run()} disabled={finish.busy}>Open {NAME} <Icon name="arrow" size={15} /></Button>
           </>
         )}
       </main>
@@ -142,5 +143,5 @@ export function FirstRun() {
 
 export function Unreachable() {
   const { retryBoot } = useApp();
-  return <ErrorState status={0} message="The ResearchMind server isn't responding. Start it with `python run.py`, then try again." onRetry={retryBoot} />;
+  return <ErrorState status={0} message={`The ${NAME} server isn't responding. Start it with \`python run.py\`, then try again.`} onRetry={retryBoot} />;
 }

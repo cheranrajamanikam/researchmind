@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { EXPORT_PREFIX, NAME } from "@/brand";
 import { api } from "@/api/client";
 import { useAction, useApi } from "@/api/hooks";
 import type { Paper } from "@/api/types";
@@ -37,7 +38,7 @@ export default function Library() {
     res.reload();
     refreshJobs();
   });
-  const exportAll = useAction(() => api.download("/data/export", "researchmind-export.zip", "POST"));
+  const exportAll = useAction(() => api.download("/data/export", `${EXPORT_PREFIX}-export.zip`, "POST"));
 
   const papers = res.data ?? [];
   const years = useMemo(() => [...new Set(papers.map((p) => p.year).filter((y): y is number => y !== null))].sort((a, b) => b - a), [papers]);
@@ -72,7 +73,7 @@ export default function Library() {
       </div>
 
       <Boundary res={res} skeleton={<SkeletonCards n={4} />}
-        empty={(d) => d.length === 0 ? <EmptyState icon="upload" title="No papers yet" text="Upload PDFs and ResearchMind will extract the text, build a local index and read each paper's setup fields." action={<Button variant="primary" onClick={() => nav("/upload")}>Upload papers</Button>} /> : null}>
+        empty={(d) => d.length === 0 ? <EmptyState icon="upload" title="No papers yet" text={`Upload PDFs and ${NAME} will extract the text, build a local index and read each paper's setup fields.`} action={<Button variant="primary" onClick={() => nav("/upload")}>Upload papers</Button>} /> : null}>
         {() => (
           <>
             <div className="bulk-bar">

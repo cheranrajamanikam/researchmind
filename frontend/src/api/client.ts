@@ -1,5 +1,7 @@
 /** The single API layer. Every network call in the app goes through here (same origin, /api). */
 
+import { NAME } from "@/brand";
+
 const TOKEN_KEY = "rm_token";
 
 export interface ErrorEnvelope {
@@ -106,7 +108,7 @@ async function raw(method: string, path: string, body?: unknown, signal?: AbortS
     res = await fetch(`/api${path}`, { method, headers, body: payload, signal });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
-    throw new ApiError(0, "Cannot reach the ResearchMind server. Is it still running?", {
+    throw new ApiError(0, `Cannot reach the ${NAME} server. Is it still running?`, {
       code: "NETWORK_OFFLINE",
       hint: "Check that the backend is running on localhost:8000 and try again.",
       retryable: true,

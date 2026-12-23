@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { NAME } from "@/brand";
 import type { Resource } from "@/api/hooks";
 import { useApp } from "@/context/AppContext";
 import { Disclaimer, HowComputed } from "./Analysis";
@@ -25,7 +26,7 @@ export function ErrorState({ message, onRetry, status }: { message: string; onRe
   return (
     <div className="error-state" role="alert">
       <div className="empty-state__icon"><Icon name={unreachable ? "wifi" : "help"} size={24} /></div>
-      <h3>{unreachable ? "Can't reach ResearchMind" : "That didn't load"}</h3>
+      <h3>{unreachable ? `Can't reach ${NAME}` : "That didn't load"}</h3>
       <p>{message}</p>
       {onRetry && <Button onClick={onRetry}>Try again</Button>}
     </div>

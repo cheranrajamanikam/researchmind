@@ -23,7 +23,11 @@ Status legend: `verified-real` | `verified-mock` | `unverified` | `not-built` | 
 | Live Ollama model calls (`qwen2.5:7b` / `nomic-embed-text`) | `unverified` | Sandbox HTTP proxy blocks `localhost:11434` (`403`) |
 | Live Gemini API calls | `unverified` | No live API key used in automated tests (key pasted in chat was intentionally ignored and not stored) |
 | Live OpenAlex / Semantic Scholar / arXiv queries | `unverified` | External network calls mocked in tests |
-| Playwright headless E2E browser traces | `unverified` | `playwright` package installed, browser binaries & full E2E spec not yet executed |
+| Playwright headless E2E, axe-core a11y, responsive screenshots, fault & soak | `verified-mock` | `e2e/legacy-baseline.spec.ts` + `e2e/lumineer.spec.ts` pass in headless Chromium against real FastAPI + SQLite (mock Ollama on loopback); 0 serious/critical axe-core violations in light & dark |
+| Lumineer rename, strict palette, Kalam fallback, 10-section landing page | `verified-mock` | `palette-and-brand.test.ts` (4/4), `landing.test.tsx`, `e2e/lumineer.spec.ts` (4 viewports `1440x900`–`390x844`, light & dark, WebGL-off fallback, LCP `1596 ms`, CLS `0`) |
+| Lumineer shell, bento dashboard, lazy 3D literature map & reversible `uiMode` | `verified-mock` | `dashboard.test.tsx`, `e2e/lumineer.spec.ts` (real API counts, CP1/CP2 parity, 10-iteration mode-toggle soak, TTI `1069 ms`, main JS `124.54 kB` gzip) |
+| Safari `backdrop-filter`, Firefox/Edge/macOS/Linux browsers, real-GPU 60 fps | `unverified` | Tested on headless Chromium on Windows only; real-hardware GPU FPS not benchmarked |
+| Bradley Hand ITC commercial web license & cross-device availability | `unverified` | Not bundled; free `@fontsource/kalam` fallback bundled locally for devices lacking Bradley Hand ITC |
 | Docker build (`docker-compose.yml`) | `unverified` | No Docker daemon in this environment |
 | Optional extras (`sqlite-vec`, `sentence-transformers`, `ocrmypdf`, `pymupdf4llm`, `umap-learn`, `hdbscan`) | `flagged-off` | Documented in `backend/requirements-extras.txt`; graceful fallbacks active |
 | LaTeX PDF compilation (`latexmk`/`tectonic`) | `unverified` | `.tex` and `.bib` export verified; no TeX binary invoked |

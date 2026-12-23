@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (feat/lumineer-ui)
+
+### Added
+- **Lumineer brand rename (`frontend/src/brand.ts`):** Renamed all user-visible strings, page titles, OG meta tags, favicon, and default export filenames from ResearchMind to **Lumineer** while keeping `RM_*` env vars, API routes, Python modules, and database filenames unchanged (`docs/ui/rename.md`).
+- **Strict editorial design system (`frontend/src/lumineer/theme/`):** Warm Ivory + Forest Green palette only (9 allowed hexes, enforced by `palette-and-brand.test.ts`), scoped under `.lm` so legacy pages stay isolated; `"Bradley Hand ITC", "Bradley Hand", "Kalam", cursive` typography with bundled local `@fontsource/kalam@5.3.1` fallback and minimum `14px` text size.
+- **10-section scroll-driven Landing Page (`frontend/src/lumineer/landing/LandingPage.tsx`):** Floating pill nav, kinetic hero with lazy WebGL lumen sphere (`HeroLumenScene`) and SVG fallback, audience strip, problem section, 9-step journey with human-decision gates, interactive sample citation demo, 8-checkpoint control showcase, 3 default-off privacy preview switches, sample literature graph, and giant cropped wordmark footer.
+- **Lumineer Shell & Bento Dashboard (`frontend/src/lumineer/shell/`, `dashboard/`):** Single-row floating pill header (`Ctrl+K`, `aria-live` job announcer), Cognify-layout bento grid wired strictly to real API data (`overview`, `workflow`, `graph`, `decisions`), semicircular evidence coverage gauge, activity chart, lazy 3D literature map (`Graph3D`), stage progress bar, evidence balance, and AI-suggestion Accept/Dismiss rows writing to the Decision Log only on explicit Accept.
+- **Reversible Cutover:** Switched default `uiMode` to `"lumineer"` while keeping `"legacy"` intact and 1-click selectable in **Settings → Appearance** (or via `VITE_RM_NEW_UI=false`).
+- **Verification & Documentation:** Added `frontend/e2e/lumineer.spec.ts` (responsive screenshots across `1440x900`–`390x844` light & dark, axe-core zero serious/critical violations, WebGL-off fallback, reduced motion, CP1/CP2 Decision Log parity, fault injection, 10-iteration mode-toggle soak), `docs/ui/PERFORMANCE.md` (LCP `1596 ms`, CLS `0`, TTI `1069 ms`, main JS `124.54 kB` gzip vs `142.50 kB` baseline), updated `docs/ui/parity.md`, `docs/FEATURE_STATUS.md`, and `README.md`.
+
 ## 1.1.0 (feat/research-paper-workflow)
 
 ### Added

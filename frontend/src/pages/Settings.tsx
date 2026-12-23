@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { EXPORT_PREFIX, NAME } from "@/brand";
 import { api, setToken } from "@/api/client";
 import { useAction, useApi } from "@/api/hooks";
 import type { EmbeddingStatus, LLMCallRow, OllamaStatus, ProviderInfo } from "@/api/types";
@@ -16,7 +17,10 @@ const SECTIONS = [
 ] as const;
 
 export default function Settings() {
-  const { settings, saveSettings, ollama, refreshOllama, projectId, dark, toggleTheme, toast } = useApp();
+  const {
+    settings, saveSettings, ollama, refreshOllama, projectId,
+    dark, toggleTheme, uiMode, setUiMode, reduceMotion, setReduceMotion, reduceTransparency, setReduceTransparency, toast,
+  } = useApp();
   const [url, setUrl] = useState(settings?.ollama_url ?? "");
   const [answer, setAnswer] = useState(settings?.answer_model ?? "");
   const [embed, setEmbed] = useState(settings?.embed_model ?? "");
@@ -93,7 +97,7 @@ export default function Settings() {
     provInfo.reload();
     toast("Saved");
   });
-  const exportAll = useAction(async () => { await api.download("/data/export", "researchmind-export.zip", "POST"); toast("Export created"); });
+  const exportAll = useAction(async () => { await api.download("/data/export", `${EXPORT_PREFIX}-export.zip`, "POST"); toast("Export created"); });
   const wipe = useAction(async () => {
     await api.del("/data", { confirm: "DELETE" });
     setToken(null);
@@ -248,7 +252,7 @@ export default function Settings() {
           </section>
 
           <section className="settings-section" id="s-analysis">
-            <div className="settings-heading"><div><h2>Analysis defaults</h2><p>Choose how ResearchMind supports your reading process.</p></div></div>
+            <div className="settings-heading"><div><h2>Analysis defaults</h2><p>Choose how {NAME} supports your reading process.</p></div></div>
             <div className="setting-row">
               <div><b>Think-first by default</b><p>New projects ask for your prediction before revealing extracted comparisons.</p></div>
               <Switch checked={settings.think_first_default} onChange={(v) => void flip.run({ think_first_default: v })} label="Think-first by default" />
@@ -260,8 +264,17 @@ export default function Settings() {
           </section>
 
           <section className="settings-section" id="s-appearance">
-            <div className="settings-heading"><div><h2>Appearance</h2><p>The theme is remembered on this device.</p></div></div>
+            <div className="settings-heading"><div><h2>Appearance</h2><p>Preferences are remembered on this device.</p></div></div>
+            <div className="setting-row">
+              <div><b>Interface mode</b><p>Switch between the classic workspace and Lumineer editorial mode.</p></div>
+              <div className="segmented" role="group" aria-label="Interface mode">
+                <button type="button" className={uiMode === "legacy" ? "active" : ""} aria-pressed={uiMode === "legacy"} onClick={() => setUiMode("legacy")}>Legacy</button>
+                <button type="button" className={uiMode === "lumineer" ? "active" : ""} aria-pressed={uiMode === "lumineer"} onClick={() => setUiMode("lumineer")}>Lumineer</button>
+              </div>
+            </div>
             <div className="setting-row"><div><b>Dark theme</b><p>Easier on the eyes in low light.</p></div><Switch checked={dark} onChange={toggleTheme} label="Dark theme" /></div>
+            <div className="setting-row"><div><b>Reduce motion</b><p>Disables smooth scroll, 3D tilt, particles, and animated transitions.</p></div><Switch checked={reduceMotion} onChange={setReduceMotion} label="Reduce motion" /></div>
+            <div className="setting-row"><div><b>Reduce transparency</b><p>Uses solid card surfaces instead of frosted glass blur.</p></div><Switch checked={reduceTransparency} onChange={setReduceTransparency} label="Reduce transparency" /></div>
           </section>
 
           <section className="settings-section" id="s-data">
@@ -269,14 +282,14 @@ export default function Settings() {
             <div className="setting-row"><div><b>Export all data</b><p>Papers, extracted fields, projects, threads, decisions and provenance logs as a zip.</p></div>
               <Button icon="download" onClick={() => void exportAll.run()} disabled={exportAll.busy}>{exportAll.busy ? "Creating…" : "Create export"}</Button></div>
             {exportAll.error && <p className="form-error" role="alert">{exportAll.error}</p>}
-            <div className="setting-row"><div><b>Delete all data</b><p>This permanently removes ResearchMind data from this device, including your account and every PDF.</p></div>
+            <div className="setting-row"><div><b>Delete all data</b><p>This permanently removes {NAME} data from this device, including your account and every PDF.</p></div>
               <Button variant="danger" onClick={() => { setTyped(""); setDeleting(true); }}>Delete data…</Button></div>
           </section>
         </main>
       </div>
 
       {deleting && (
-        <Modal title="Delete all ResearchMind data?" onClose={() => setDeleting(false)}
+        <Modal title={`Delete all ${NAME} data?`} onClose={() => setDeleting(false)}
           actions={<><Button onClick={() => setDeleting(false)}>Cancel</Button><Button variant="danger" disabled={typed !== "DELETE" || wipe.busy} onClick={() => void wipe.run()}>{wipe.busy ? "Deleting…" : "Delete everything"}</Button></>}>
           <p>Every project, paper, thread, decision and note will be erased, along with the stored PDFs and your account. <b>This cannot be undone.</b></p>
           <label>Type <b>DELETE</b> to confirm<input value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus autoComplete="off" /></label>

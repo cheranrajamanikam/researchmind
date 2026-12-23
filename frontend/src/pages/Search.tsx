@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { NAME } from "@/brand";
 import { api } from "@/api/client";
 import { useAction } from "@/api/hooks";
 import type { SearchResponse } from "@/api/types";
@@ -73,7 +74,7 @@ export default function Search() {
         </div>
       </div>
       {semantic && ollama && !ollama.reachable && (
-        <Banner tone="review" icon="help" title="Semantic search needs Ollama">If it isn't reachable, ResearchMind falls back to keyword search and tells you.</Banner>
+        <Banner tone="review" icon="help" title="Semantic search needs Ollama">If it isn't reachable, {NAME} falls back to keyword search and tells you.</Banner>
       )}
 
       {run.error && <p className="form-error" role="alert">{run.error}</p>}

@@ -1,10 +1,31 @@
-# ResearchMind
+# Lumineer
 
 *A local-first, human-in-control research-paper companion that shows the evidence and leaves the thinking to you.*
 
-ResearchMind helps researchers move from domain selection to a verified, disclosed manuscript draft: pick domain(s), confirm a Research Brief, evaluate evidence-backed topic candidates, approve a search plan, screen papers, acquire OA PDFs, extract structured cards, synthesize a verified survey, explore the literature graph, write/accept paragraphs, run pre-submission checks, and export with an AI-use disclosure.
+*(Formerly ResearchMind. Internal env-var prefixes `RM_*`, API routes `/api/*`, Python module paths, and the SQLite database file remain unchanged so existing workspaces open seamlessly with zero migration.)*
 
-> **Important:** ResearchMind reduces reading and synthesis burden — it does **not** replace reading the cited papers and does **not** guarantee correctness. Always verify passages, numbers, and venue AI-use policies before submission.
+Lumineer helps researchers move from domain selection to a verified, disclosed manuscript draft: pick domain(s), confirm a Research Brief, evaluate evidence-backed topic candidates, approve a search plan, screen papers, acquire OA PDFs, extract structured cards, synthesize a verified survey, explore the literature graph, write/accept paragraphs, run pre-submission checks, and export with an AI-use disclosure.
+
+> **Important:** Lumineer reduces reading and synthesis burden — it does **not** replace reading the cited papers and does **not** guarantee correctness. Always verify passages, numbers, and venue AI-use policies before submission.
+
+## Switching UI (Lumineer / Legacy)
+
+The redesigned **Lumineer** interface is the default UI mode, with the previous interface kept intact and reversible in one click:
+
+- **In the app:** Open **Settings → Appearance → Interface mode** and switch between `Lumineer` and `Legacy`.
+- **Via environment variable (at build time):** Set `VITE_RM_NEW_UI=false` to default fresh browsers to `Legacy`.
+- **Per browser:** Stored under `localStorage["rm_ui_mode"]`. Toggling modes never alters backend data, API routes, or your Decision Log.
+
+## Design System
+
+- **Palette (strict Warm Ivory + Forest Green only):**
+  - Light: background `#F5F2EA`, surface `#FFFFFF`, ink `#243B32`, primary `#477A60`, soft `#D6E2D6`, muted `#7C8278`.
+  - Dark: background `#151F1A`, surface `#202E26`, accent `#78B88C` (text derived from `#F5F2EA`).
+  - All glass tints, borders, shadows, and focus rings are derived via opacity or `color-mix()`. Zero other hues are used in `frontend/src/lumineer/`.
+- **Typeface:** `"Bradley Hand ITC", "Bradley Hand", "Kalam", cursive` (`@fontsource/kalam` bundled locally as a free fallback; zero CDN/third-party requests). Body `>= 17px`, UI labels `>= 15px bold`, minimum text size `14px`.
+- **Accessibility & Motion:** Supports OS and in-app **Reduce motion** and **Reduce transparency** toggles in **Settings → Appearance**. Solid fallbacks apply when `backdrop-filter` is unsupported or transparency is reduced.
+- **Lazy 3D & WebGL fallback:** Three.js / React Three Fiber scenes (`HeroLumenScene`, `Graph3D`) are code-split and load only on demand when WebGL is available and reduced motion is off; devices without WebGL render static SVG/2D fallbacks with zero errors.
+- **Honest branding:** See [docs/ui/rename.md](docs/ui/rename.md), [docs/ui/parity.md](docs/ui/parity.md), and [docs/ui/PERFORMANCE.md](docs/ui/PERFORMANCE.md).
 
 ## Core Design Rules
 

@@ -49,7 +49,10 @@ function open(path: string) {
   return render(<BrowserRouter><AppProvider><App /></AppProvider></BrowserRouter>);
 }
 
-beforeEach(() => localStorage.setItem("rm_token", "test-token"));
+beforeEach(() => {
+  localStorage.setItem("rm_token", "test-token");
+  localStorage.setItem("rm_ui_mode", "legacy");
+});
 afterEach(() => { vi.unstubAllGlobals(); localStorage.clear(); });
 
 describe("shell and routes", () => {
@@ -103,6 +106,7 @@ describe("shell and routes", () => {
 
   it("sends the user to the sign-in screen without a token", async () => {
     localStorage.clear();
+    localStorage.setItem("rm_ui_mode", "legacy");
     mockApi();
     open("/");
     await waitFor(() => expect(screen.queryAllByText("Local mode")).toHaveLength(0));

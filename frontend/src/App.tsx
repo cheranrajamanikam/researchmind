@@ -1,7 +1,10 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Skeleton } from "@/components/states";
 import { useApp } from "@/context/AppContext";
 import { AppShell } from "@/layout/AppShell";
+
+const LumineerRoot = lazy(() => import("@/lumineer/LumineerRoot"));
 import { FirstRun, SignIn, Unreachable } from "@/pages/Login";
 import Overview from "@/pages/Overview";
 import Library from "@/pages/Library";
@@ -36,9 +39,16 @@ import Manuscript from "@/pages/Manuscript";
 import Diagnostics from "@/pages/Diagnostics";
 
 export default function App() {
-  const { phase } = useApp();
+  const { phase, uiMode } = useApp();
   if (phase === "loading") {
     return <div className="login" style={{ placeItems: "center", display: "grid" }} role="status" aria-label="Loading"><Skeleton h={14} w={160} /></div>;
+  }
+  if (uiMode === "lumineer") {
+    return (
+      <Suspense fallback={<div className="login" style={{ placeItems: "center", display: "grid" }} role="status" aria-label="Loading Lumineer"><Skeleton h={14} w={160} /></div>}>
+        <LumineerRoot />
+      </Suspense>
+    );
   }
   if (phase === "unreachable") return <Unreachable />;
   if (phase === "setup") return <FirstRun />;
