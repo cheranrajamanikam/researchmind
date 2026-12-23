@@ -110,14 +110,82 @@
 .lm input,
 .lm select,
 .lm textarea {
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 14px;
 }
 
 .lm .button {
-  font-weight: 700;
+  font-weight: 600;
   border-radius: var(--lm-radius-pill);
-  min-height: 40px;
-  padding: 8px 18px;
+  min-height: 38px;
+  padding: 7px 16px;
+}
+
+/* Inner-route editorial typography hierarchy (strictly scoped under .lm) */
+.lm .page-title h1,
+.lm .section-head h2,
+.lm .login__card h1,
+.lm .project-card h2,
+.lm .paper-card h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lm .evidence-card blockquote,
+.lm .answer__body > p,
+.lm .answer__body li,
+.lm .research-question,
+.lm article.panel > p,
+.lm .copilot-answer > p {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.lm table,
+.lm th,
+.lm td,
+.lm .tabbar button,
+.lm .tabs button {
+  font-family: var(--font-sans);
+}
+
+.lm table,
+.lm th,
+.lm td {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lm .tabbar button,
+.lm .tabs button {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lm .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lm .citation,
+.lm code,
+.lm kbd,
+.lm time,
+.lm .disclaimer {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.lm .metric strong,
+.lm .donut strong,
+.lm .project-card__stats b {
+  font-variant-numeric: tabular-nums;
 }
 
 .lm .button--primary {
