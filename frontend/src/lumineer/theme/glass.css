@@ -449,10 +449,13 @@
 }
 
 .lm-wordmark-huge {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-optical-sizing: auto;
   font-size: clamp(52px, 18vw, 280px);
-  line-height: 0.78;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 0.82;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   text-align: center;
   margin: 0;
   user-select: none;
