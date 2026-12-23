@@ -1,0 +1,117 @@
+/* Lumineer strict palette tokens — Warm Ivory + Forest Green ONLY.
+ * Allowed source hexes (Rule 4):
+ *   Light: #F5F2EA  #FFFFFF  #243B32  #477A60  #D6E2D6  #7C8278
+ *   Dark:  #151F1A  #202E26  #78B88C
+ * Every tint, shade, border, shadow, and focus ring is derived via opacity or color-mix().
+ */
+
+@reference "tailwindcss";
+
+@theme {
+  --color-lm-ivory: #F5F2EA;
+  --color-lm-white: #FFFFFF;
+  --color-lm-ink: #243B32;
+  --color-lm-forest: #477A60;
+  --color-lm-sage: #D6E2D6;
+  --color-lm-stone: #7C8278;
+  --color-lm-night: #151F1A;
+  --color-lm-pine: #202E26;
+  --color-lm-mint: #78B88C;
+
+  --font-lm-display: "Bradley Hand ITC", "Bradley Hand", "Kalam", cursive;
+  --font-lm-body: "Bradley Hand ITC", "Bradley Hand", "Kalam", cursive;
+}
+
+.lm {
+  --lm-bg: #F5F2EA;
+  --lm-surface: #FFFFFF;
+  --lm-surface-glass: color-mix(in srgb, #FFFFFF 78%, transparent);
+  --lm-surface-solid: #FFFFFF;
+  --lm-ink: #243B32;
+  --lm-ink-72: color-mix(in srgb, #243B32 80%, #F5F2EA);
+  --lm-ink-56: color-mix(in srgb, #243B32 72%, #F5F2EA);
+  --lm-ink-40: color-mix(in srgb, #243B32 52%, #F5F2EA);
+  --lm-primary: #477A60;
+  --lm-on-primary: #FFFFFF;
+  --lm-accent: #477A60;
+  --lm-soft: #D6E2D6;
+  --lm-muted: #7C8278;
+  --lm-border: color-mix(in srgb, #243B32 14%, transparent);
+  --lm-border-strong: color-mix(in srgb, #243B32 28%, transparent);
+  --lm-shadow: 0 18px 44px color-mix(in srgb, #243B32 12%, transparent);
+  --lm-shadow-sm: 0 6px 18px color-mix(in srgb, #243B32 9%, transparent);
+  --lm-glow: color-mix(in srgb, #477A60 22%, transparent);
+  --lm-focus: color-mix(in srgb, #477A60 48%, transparent);
+  --lm-radius-card: 24px;
+  --lm-radius-inner: 16px;
+  --lm-radius-pill: 999px;
+  --lm-radius-btn: 999px;
+  --lm-font: "Bradley Hand ITC", "Bradley Hand", "Kalam", cursive;
+
+  /* Map legacy vars inside .lm so all 34 existing routes inherit Lumineer automatically */
+  --bg: var(--lm-bg);
+  --surface: var(--lm-surface);
+  --surface-raised: var(--lm-surface);
+  --surface-muted: color-mix(in srgb, #D6E2D6 45%, #F5F2EA);
+  --surface-blue: color-mix(in srgb, #D6E2D6 60%, #FFFFFF);
+  --ink: var(--lm-ink);
+  --ink-2: var(--lm-ink-72);
+  --ink-3: var(--lm-ink-56);
+  --line: var(--lm-border);
+  --line-strong: var(--lm-border-strong);
+  --accent: var(--lm-primary);
+  --accent-dark: #243B32;
+  --accent-soft: #D6E2D6;
+  --blue: #477A60;
+  --blue-soft: #D6E2D6;
+  --amber: #243B32;
+  --amber-soft: color-mix(in srgb, #D6E2D6 80%, #F5F2EA);
+  --danger: #243B32;
+  --danger-soft: color-mix(in srgb, #7C8278 24%, #F5F2EA);
+  --shadow: var(--lm-shadow);
+  --shadow-sm: var(--lm-shadow-sm);
+}
+
+.lm.lm-dark {
+  --lm-bg: #151F1A;
+  --lm-surface: #202E26;
+  --lm-surface-glass: color-mix(in srgb, #202E26 68%, transparent);
+  --lm-surface-solid: #202E26;
+  --lm-ink: #F5F2EA;
+  --lm-ink-72: color-mix(in srgb, #F5F2EA 78%, transparent);
+  --lm-ink-56: color-mix(in srgb, #F5F2EA 66%, transparent);
+  --lm-ink-40: color-mix(in srgb, #F5F2EA 48%, transparent);
+  --lm-primary: #78B88C;
+  --lm-on-primary: #151F1A;
+  --lm-accent: #78B88C;
+  --lm-soft: color-mix(in srgb, #78B88C 20%, #202E26);
+  --lm-muted: color-mix(in srgb, #F5F2EA 62%, #151F1A);
+  --lm-border: color-mix(in srgb, #78B88C 18%, transparent);
+  --lm-border-strong: color-mix(in srgb, #78B88C 34%, transparent);
+  --lm-shadow: 0 22px 52px color-mix(in srgb, #151F1A 72%, transparent);
+  --lm-shadow-sm: 0 8px 22px color-mix(in srgb, #151F1A 55%, transparent);
+  --lm-glow: color-mix(in srgb, #78B88C 24%, transparent);
+  --lm-focus: color-mix(in srgb, #78B88C 55%, transparent);
+
+  --bg: var(--lm-bg);
+  --surface: var(--lm-surface);
+  --surface-raised: color-mix(in srgb, #202E26 88%, #78B88C);
+  --surface-muted: color-mix(in srgb, #202E26 70%, #151F1A);
+  --surface-blue: color-mix(in srgb, #78B88C 14%, #202E26);
+  --ink: var(--lm-ink);
+  --ink-2: var(--lm-ink-72);
+  --ink-3: var(--lm-ink-56);
+  --line: var(--lm-border);
+  --line-strong: var(--lm-border-strong);
+  --accent: var(--lm-primary);
+  --accent-dark: #F5F2EA;
+  --accent-soft: color-mix(in srgb, #78B88C 22%, #151F1A);
+  --blue: #78B88C;
+  --blue-soft: color-mix(in srgb, #78B88C 18%, #151F1A);
+  --amber: #F5F2EA;
+  --amber-soft: color-mix(in srgb, #78B88C 16%, #202E26);
+  --danger: #F5F2EA;
+  --danger-soft: color-mix(in srgb, #7C8278 24%, #202E26);
+  --shadow: var(--lm-shadow);
+  --shadow-sm: var(--lm-shadow-sm);
+}
