@@ -35,5 +35,10 @@ storage/
 node_modules/
 dist/
 frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+playwright-report/
+test-results/
+*.log
 .idea/
 .vscode/
