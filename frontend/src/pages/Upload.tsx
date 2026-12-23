@@ -1,5 +1,6 @@
 import { useRef, useState, type DragEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { NAME } from "@/brand";
 import { api } from "@/api/client";
 import { useAction } from "@/api/hooks";
 import type { Paper } from "@/api/types";
@@ -45,7 +46,7 @@ export default function Upload() {
 
   return (
     <div className="screen screen--narrow">
-      <PageTitle title="Add papers" description="PDFs stay on this device. ResearchMind extracts text and builds the index locally." />
+      <PageTitle title="Add papers" description={`PDFs stay on this device. ${NAME} extracts text and builds the index locally.`} />
       <OllamaBanner />
       <input ref={input} type="file" accept="application/pdf,.pdf" multiple hidden onChange={(e) => take(e.target.files)} />
 
@@ -63,7 +64,7 @@ export default function Upload() {
       {rejected.map((r) => <Banner key={r.filename} tone="review" icon="help" title={`${r.filename} was not added`}>{r.reason}</Banner>)}
       {noText.length > 0 && (
         <Banner tone="review" icon="help" title="Some PDFs have no text layer">
-          {noText.map((j) => j.filename).join(", ")} look{noText.length === 1 ? "s" : ""} like scanned images. ResearchMind does not do OCR yet, so these cannot be searched.
+          {noText.map((j) => j.filename).join(", ")} look{noText.length === 1 ? "s" : ""} like scanned images. {NAME} does not do OCR yet, so these cannot be searched.
           Export a text-based PDF from the source if you can.
         </Banner>
       )}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { EXPORT_PREFIX } from "@/brand";
 import { api } from "@/api/client";
 import { useAction, useApi } from "@/api/hooks";
 import type { EvalRun } from "@/api/types";
@@ -52,7 +53,7 @@ export default function Evaluation() {
         meta={current ? `Run #${current.id} · ${new Date(current.created_at).toLocaleString()} · ${current.metrics.answer_mode}` : "No runs yet"}
         actions={<>
           {!hasQuestions && <Button onClick={() => void load.run()} disabled={load.busy}>Load sample questions</Button>}
-          {current && <Button icon="download" onClick={() => void api.download(`/eval/runs/${current.id}/report.md`, `researchmind-eval-${current.id}.md`)}>Export report</Button>}
+          {current && <Button icon="download" onClick={() => void api.download(`/eval/runs/${current.id}/report.md`, `${EXPORT_PREFIX}-eval-${current.id}.md`)}>Export report</Button>}
           <Button variant="primary" onClick={() => void run.run()} disabled={run.busy || !hasQuestions}>{run.busy ? "Running…" : "Run evaluation"}</Button>
         </>} />
       <OllamaBanner />
