@@ -1,9 +1,39 @@
 /* Lumineer strict palette tokens — Warm Ivory + Forest Green ONLY.
- * Allowed source hexes (Rule 4):
+ * Allowed source hexes:
  *   Light: #F5F2EA  #FFFFFF  #243B32  #477A60  #D6E2D6  #7C8278
  *   Dark:  #151F1A  #202E26  #78B88C
  * Every tint, shade, border, shadow, and focus ring is derived via opacity or color-mix().
  */
+
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia");
+  font-display: swap;
+  size-adjust: 97%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial");
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Consolas"), local("Courier New");
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
 
 @reference "tailwindcss";
 
@@ -18,24 +48,26 @@
   --color-lm-pine: #202E26;
   --color-lm-mint: #78B88C;
 
-  --font-lm-display: "Bradley Hand ITC", "Bradley Hand", "Kalam", cursive;
-  --font-lm-body: "Bradley Hand ITC", "Bradley Hand", "Kalam", cursive;
+  --font-display: "Newsreader Variable", "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, SFMono-Regular, monospace;
 }
 
 .lm {
   --lm-bg: #F5F2EA;
   --lm-surface: #FFFFFF;
-  --lm-surface-glass: color-mix(in srgb, #FFFFFF 78%, transparent);
+  --lm-surface-glass: color-mix(in srgb, #FFFFFF 82%, transparent);
   --lm-surface-solid: #FFFFFF;
   --lm-ink: #243B32;
-  --lm-ink-72: color-mix(in srgb, #243B32 80%, #F5F2EA);
-  --lm-ink-56: color-mix(in srgb, #243B32 72%, #F5F2EA);
-  --lm-ink-40: color-mix(in srgb, #243B32 52%, #F5F2EA);
+  --lm-ink-82: #243B32;
+  --lm-ink-72: color-mix(in srgb, #243B32 78%, #7C8278);
+  --lm-ink-56: color-mix(in srgb, #243B32 72%, #7C8278);
+  --lm-ink-40: color-mix(in srgb, #243B32 58%, #7C8278);
   --lm-primary: #477A60;
   --lm-on-primary: #FFFFFF;
   --lm-accent: #477A60;
   --lm-soft: #D6E2D6;
-  --lm-muted: #7C8278;
+  --lm-muted: color-mix(in srgb, #243B32 72%, #7C8278);
   --lm-border: color-mix(in srgb, #243B32 14%, transparent);
   --lm-border-strong: color-mix(in srgb, #243B32 28%, transparent);
   --lm-shadow: 0 18px 44px color-mix(in srgb, #243B32 12%, transparent);
@@ -46,7 +78,11 @@
   --lm-radius-inner: 16px;
   --lm-radius-pill: 999px;
   --lm-radius-btn: 999px;
-  --lm-font: "Bradley Hand ITC", "Bradley Hand", "Kalam", cursive;
+
+  --font-display: "Newsreader Variable", "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, SFMono-Regular, monospace;
+  --lm-font: var(--font-sans);
 
   /* Map legacy vars inside .lm so all 34 existing routes inherit Lumineer automatically */
   --bg: var(--lm-bg);
@@ -75,17 +111,18 @@
 .lm.lm-dark {
   --lm-bg: #151F1A;
   --lm-surface: #202E26;
-  --lm-surface-glass: color-mix(in srgb, #202E26 68%, transparent);
+  --lm-surface-glass: color-mix(in srgb, #202E26 70%, transparent);
   --lm-surface-solid: #202E26;
   --lm-ink: #F5F2EA;
+  --lm-ink-82: color-mix(in srgb, #F5F2EA 82%, transparent);
   --lm-ink-72: color-mix(in srgb, #F5F2EA 78%, transparent);
-  --lm-ink-56: color-mix(in srgb, #F5F2EA 66%, transparent);
-  --lm-ink-40: color-mix(in srgb, #F5F2EA 48%, transparent);
+  --lm-ink-56: color-mix(in srgb, #F5F2EA 68%, transparent);
+  --lm-ink-40: color-mix(in srgb, #F5F2EA 54%, transparent);
   --lm-primary: #78B88C;
   --lm-on-primary: #151F1A;
   --lm-accent: #78B88C;
   --lm-soft: color-mix(in srgb, #78B88C 20%, #202E26);
-  --lm-muted: color-mix(in srgb, #F5F2EA 62%, #151F1A);
+  --lm-muted: color-mix(in srgb, #F5F2EA 68%, #151F1A);
   --lm-border: color-mix(in srgb, #78B88C 18%, transparent);
   --lm-border-strong: color-mix(in srgb, #78B88C 34%, transparent);
   --lm-shadow: 0 22px 52px color-mix(in srgb, #151F1A 72%, transparent);

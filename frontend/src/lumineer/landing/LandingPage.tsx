@@ -129,18 +129,18 @@ export default function LandingPage({
         <a href="#top" style={{ textDecoration: "none" }} aria-label={`${NAME} home`}>
           <LumineerLogo size={32} />
         </a>
-        <nav className="lm-nav-links" aria-label="Landing sections" style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}>
-          <a href="#evidence" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>Features</a>
-          <a href="#journey" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>Workflow</a>
-          <a href="#privacy" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>Privacy</a>
-          <a href="#audience" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>For researchers</a>
+        <nav className="lm-nav-links" aria-label="Landing sections" style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "center" }}>
+          <a href="#evidence">Features</a>
+          <a href="#journey">Workflow</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#audience">For researchers</a>
         </nav>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 38, padding: "6px 10px" }} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={toggleTheme}>
+          <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 38, padding: "0 10px" }} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={toggleTheme}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <button type="button" className="lm-btn lm-btn--ghost lm-nav-signin" style={{ minHeight: 38, padding: "6px 14px", fontSize: 15 }} onClick={onSignIn}>Sign in</button>
-          <button type="button" className="lm-btn lm-btn--primary" style={{ minHeight: 40, padding: "8px 18px", fontSize: 15 }} onClick={onBegin}>Begin a project</button>
+          <button type="button" className="lm-btn lm-btn--ghost lm-nav-signin" style={{ minHeight: 38, padding: "0 14px", fontSize: 14 }} onClick={onSignIn}>Sign in</button>
+          <button type="button" className="lm-btn lm-btn--primary" style={{ minHeight: 38, padding: "0 18px", fontSize: 14 }} onClick={onBegin}>Begin a project</button>
         </div>
       </header>
 
@@ -149,21 +149,31 @@ export default function LandingPage({
         <section style={{ padding: "148px 24px 0", maxWidth: 1200, margin: "0 auto", display: "grid", gap: 36 }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 36, alignItems: "center" }}>
             <div style={{ display: "grid", gap: 20 }}>
-              <span className="lm-pill" style={{ width: "fit-content" }}>Local-first · Human in control</span>
-              <h1 style={{ margin: 0, fontSize: "clamp(46px, 6.2vw, 76px)", lineHeight: 1.05, fontWeight: 700 }}>
+              <span className="lm-pill lm-eyebrow" style={{ width: "fit-content" }}>Local-first · Human in control</span>
+              <h1
+                style={{
+                  margin: 0,
+                  fontFamily: "var(--font-display)",
+                  fontOpticalSizing: "auto",
+                  fontSize: "clamp(48px, 6.4vw, 80px)",
+                  lineHeight: 1.05,
+                  letterSpacing: "-0.025em",
+                  fontWeight: 500,
+                }}
+              >
                 {headlineWords.map((w, i) => (
                   <motion.span
                     key={w}
                     initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.12, duration: 0.48, ease: "easeOut" }}
-                    style={{ display: "inline-block", marginRight: "0.28em" }}
+                    style={{ display: "inline-block", marginRight: i === headlineWords.length - 1 ? 0 : "0.24em" }}
                   >
-                    {w}
+                    {w === "literature." ? <em style={{ fontStyle: "italic" }}>{w}</em> : w}
                   </motion.span>
                 ))}
               </h1>
-              <p style={{ margin: 0, fontSize: 21, lineHeight: 1.5, color: "var(--lm-ink-72)", maxWidth: 540 }}>
+              <p style={{ margin: 0, fontFamily: "var(--font-sans)", fontSize: 18, lineHeight: 1.6, color: "var(--lm-ink-82)", maxWidth: 520 }}>
                 {TAGLINE.replace("Illuminate the literature. ", "")}
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -189,13 +199,13 @@ export default function LandingPage({
 
         {/* 3. Audience strip */}
         <section id="audience" style={{ padding: "88px 24px", maxWidth: 1200, margin: "0 auto" }}>
-          <h2 style={{ fontSize: "clamp(30px, 3.6vw, 42px)", margin: "0 0 28px" }}>Made for people who read for a living</h2>
+          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.02em", fontSize: "clamp(32px, 3.6vw, 44px)", margin: "0 0 28px" }}>Made for people who read for a living</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
             {AUDIENCE.map(({ label, icon: IconComp, benefit }) => (
               <article key={label} className="lm-card" style={{ padding: 20, display: "grid", gap: 10 }}>
                 <IconComp size={24} color="var(--lm-primary)" aria-hidden="true" />
-                <h3 style={{ margin: 0, fontSize: 19 }}>{label}</h3>
-                <p style={{ margin: 0, fontSize: 15, color: "var(--lm-ink-72)" }}>{benefit}</p>
+                <h3 style={{ margin: 0, fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 16 }}>{label}</h3>
+                <p style={{ margin: 0, fontFamily: "var(--font-sans)", fontSize: 14, lineHeight: 1.55, color: "var(--lm-ink-72)" }}>{benefit}</p>
               </article>
             ))}
           </div>
@@ -204,11 +214,11 @@ export default function LandingPage({
         {/* 4. The Problem, Quietly */}
         <section style={{ padding: "76px 24px", maxWidth: 1080, margin: "0 auto" }}>
           <div className="lm-card" style={{ padding: "48px 32px", textAlign: "center", display: "grid", gap: 18 }}>
-            <span className="lm-pill" style={{ margin: "0 auto" }}>The problem, quietly</span>
-            <h2 style={{ margin: 0, fontSize: "clamp(28px, 3.6vw, 44px)" }}>
+            <span className="lm-pill lm-eyebrow" style={{ margin: "0 auto" }}>The problem, quietly</span>
+            <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.02em", fontSize: "clamp(30px, 3.6vw, 46px)" }}>
               Months of reading, reduced to a first draft you can trust.
             </h2>
-            <p style={{ margin: "0 auto", maxWidth: 660, fontSize: 18, color: "var(--lm-ink-72)" }}>
+            <p style={{ margin: "0 auto", maxWidth: 640, fontFamily: "var(--font-sans)", fontSize: 17, lineHeight: 1.6, color: "var(--lm-ink-82)" }}>
               {NAME} reduces the reading and synthesis burden across stacks of PDFs. It never replaces reading the cited papers, and every claim remains yours to review before submission.
             </p>
             <motion.div
@@ -228,26 +238,26 @@ export default function LandingPage({
         <section id="journey" style={{ padding: "88px 24px", maxWidth: 1200, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap", marginBottom: 32 }}>
             <div>
-              <h2 style={{ margin: 0, fontSize: "clamp(30px, 3.8vw, 44px)" }}>Nine deliberate steps, eight human gates</h2>
-              <p style={{ margin: "8px 0 0", fontSize: 18, color: "var(--lm-ink-72)" }}>Nothing moves past a checkpoint until you record a written decision.</p>
+              <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.02em", fontSize: "clamp(32px, 3.8vw, 46px)" }}>Nine deliberate steps, eight human gates</h2>
+              <p style={{ margin: "8px 0 0", fontFamily: "var(--font-sans)", fontSize: 17, color: "var(--lm-ink-72)" }}>Nothing moves past a checkpoint until you record a written decision.</p>
             </div>
-            <span className="lm-pill">Checkpoints 1–8</span>
+            <span className="lm-pill lm-eyebrow">Checkpoints 1–8</span>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 18 }}>
             {JOURNEY_STEPS.map((st, idx) => (
               <article key={st.title} className="lm-card" style={{ display: "grid", gap: 10 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span className="lm-pill">Step {idx + 1}</span>
+                  <span className="lm-pill lm-eyebrow">Step {idx + 1}</span>
                   {idx < 8 && (
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 14, color: "var(--lm-primary)", fontWeight: 700 }}>
-                      {idx < openGates ? <LockOpen size={15} aria-hidden="true" /> : <Lock size={15} aria-hidden="true" />}
+                    <span className="lm-eyebrow" style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--lm-primary)" }}>
+                      {idx < openGates ? <LockOpen size={14} aria-hidden="true" /> : <Lock size={14} aria-hidden="true" />}
                       Human decision
                     </span>
                   )}
                 </div>
                 <JourneyIllustration index={idx} />
-                <h3 style={{ margin: 0, fontSize: 20 }}>{st.title}</h3>
-                <p style={{ margin: 0, fontSize: 15, color: "var(--lm-ink-72)" }}>{st.desc}</p>
+                <h3 style={{ margin: 0, fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 17 }}>{st.title}</h3>
+                <p style={{ margin: 0, fontFamily: "var(--font-sans)", fontSize: 14, lineHeight: 1.55, color: "var(--lm-ink-72)" }}>{st.desc}</p>
               </article>
             ))}
           </div>
@@ -257,15 +267,15 @@ export default function LandingPage({
         <section id="evidence" style={{ padding: "80px 24px", maxWidth: 960, margin: "0 auto" }}>
           <div className="lm-card lm-card--glow" style={{ padding: 36, display: "grid", gap: 18 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-              <h2 style={{ margin: 0, fontSize: "clamp(26px, 3vw, 36px)" }}>Evidence-first citations</h2>
-              <span className="lm-pill">Sample</span>
+              <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.02em", fontSize: "clamp(28px, 3vw, 38px)" }}>Evidence-first citations</h2>
+              <span className="lm-pill lm-eyebrow">Sample</span>
             </div>
-            <p style={{ margin: 0, fontSize: 21, lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 21, lineHeight: 1.65 }}>
               Under replicated conditions, adaptive retrieval depth yielded 41.2 exact match on Natural Questions{" "}
               <button
                 type="button"
-                className="lm-pill"
-                style={{ cursor: "pointer", padding: "2px 11px", fontSize: 15, background: "var(--lm-primary)", color: "var(--lm-on-primary)" }}
+                className="lm-pill lm-mono"
+                style={{ cursor: "pointer", padding: "2px 10px", fontSize: 12, fontWeight: 600, background: "var(--lm-primary)", color: "var(--lm-on-primary)" }}
                 onClick={() => setCiteOpen((v) => !v)}
                 aria-expanded={citeOpen}
                 aria-label="Inspect sample citation 1"
@@ -274,16 +284,16 @@ export default function LandingPage({
               </button>
               .
             </p>
-            <p style={{ margin: 0, fontSize: 16, color: "var(--lm-ink-72)" }}>
+            <p style={{ margin: 0, fontFamily: "var(--font-sans)", fontSize: 16, color: "var(--lm-ink-72)" }}>
               The model never writes citations; {NAME} resolves them from your papers.
             </p>
             {citeOpen && (
               <div className="lm-glass" style={{ borderRadius: 16, padding: 18, display: "grid", gap: 6 }} role="region" aria-label="Sample citation detail">
-                <b style={{ fontSize: 16 }}>Sample paper: Replicating Adaptive Retrieval Depth (2025) · p. 1</b>
-                <blockquote style={{ margin: 0, fontSize: 16, color: "var(--lm-ink-72)" }}>
+                <b className="lm-mono" style={{ fontSize: 12 }}>Sample paper: Replicating Adaptive Retrieval Depth (2025) · p. 1</b>
+                <blockquote style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 17, lineHeight: 1.65, color: "var(--lm-ink)" }}>
                   “Under our replicated setup, Adaptive Retrieval obtains 41.2 exact match on Natural Questions, lower than previously reported.”
                 </blockquote>
-                <span style={{ fontSize: 14, color: "var(--lm-ink-56)" }}>Analytical estimate, not proof · Resolved from stored PDF text</span>
+                <span className="lm-mono" style={{ fontSize: 12, color: "var(--lm-ink-56)" }}>Analytical estimate, not proof · Resolved from stored PDF text</span>
               </div>
             )}
           </div>
@@ -291,8 +301,8 @@ export default function LandingPage({
 
         {/* 7. You stay in control */}
         <section style={{ padding: "80px 24px", maxWidth: 1120, margin: "0 auto" }}>
-          <h2 style={{ margin: "0 0 10px", fontSize: "clamp(28px, 3.4vw, 40px)" }}>You stay in control</h2>
-          <p style={{ margin: "0 0 24px", fontSize: 18, color: "var(--lm-ink-72)", maxWidth: 720 }}>
+          <h2 style={{ margin: "0 0 10px", fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.02em", fontSize: "clamp(30px, 3.4vw, 42px)" }}>You stay in control</h2>
+          <p style={{ margin: "0 0 24px", fontFamily: "var(--font-sans)", fontSize: 17, lineHeight: 1.6, color: "var(--lm-ink-82)", maxWidth: 720 }}>
             Every AI-drafted paragraph requires your acceptance, editing, or rejection before entering the manuscript. The Authorship Ledger records origin and exports an AI-use disclosure statement.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
@@ -308,8 +318,8 @@ export default function LandingPage({
                 >
                   {unlocked ? <LockOpen size={18} color="var(--lm-primary)" aria-hidden="true" /> : <Lock size={18} color="var(--lm-ink-72)" aria-hidden="true" />}
                   <span>
-                    <b style={{ display: "block", fontSize: 15 }}>Gate {i + 1}</b>
-                    <span style={{ fontSize: 14, color: "var(--lm-ink-72)" }}>{cp}</span>
+                    <b className="lm-eyebrow" style={{ display: "block", color: "var(--lm-primary)" }}>Gate {i + 1}</b>
+                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--lm-ink)" }}>{cp}</span>
                   </span>
                 </button>
               );
@@ -322,7 +332,7 @@ export default function LandingPage({
           <div className="lm-card" style={{ padding: 32, display: "grid", gap: 18 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <ShieldCheck size={24} color="var(--lm-primary)" aria-hidden="true" />
-              <h2 style={{ margin: 0, fontSize: "clamp(26px, 3vw, 38px)" }}>Private by default</h2>
+              <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.02em", fontSize: "clamp(28px, 3vw, 40px)" }}>Private by default</h2>
             </div>
             <p style={{ margin: 0, fontSize: 17, color: "var(--lm-ink-72)" }}>
               By default, zero paper text leaves your computer. Three separate opt-ins control external connections (preview below; live switches live in Settings).
@@ -356,8 +366,8 @@ export default function LandingPage({
         {/* 9. Interactive Literature Graph preview */}
         <section style={{ padding: "80px 24px", maxWidth: 1120, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
-            <h2 style={{ margin: 0, fontSize: "clamp(26px, 3vw, 38px)" }}>Explore the literature graph</h2>
-            <span className="lm-pill"><Compass size={15} aria-hidden="true" /> Sample graph</span>
+            <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.02em", fontSize: "clamp(28px, 3vw, 40px)" }}>Explore the literature graph</h2>
+            <span className="lm-pill lm-eyebrow"><Compass size={14} aria-hidden="true" /> Sample graph</span>
           </div>
           <div className="lm-bento">
             <div className="lm-card lm-span-7" style={{ minHeight: 320, padding: 14 }}>
@@ -372,9 +382,9 @@ export default function LandingPage({
               </LumineerErrorBoundary>
             </div>
             <div className="lm-card lm-span-5" style={{ display: "grid", gap: 10, alignContent: "start" }}>
-              <span className="lm-pill">Selected edge · {sampleEdge.relation}</span>
-              <blockquote style={{ margin: 0, fontSize: 17, lineHeight: 1.55 }}>“{sampleEdge.quote}”</blockquote>
-              <span style={{ fontSize: 14, color: "var(--lm-ink-72)" }}>Page {sampleEdge.page ?? 1} · Sample evidence</span>
+              <span className="lm-pill lm-eyebrow">Selected edge · {sampleEdge.relation}</span>
+              <blockquote style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, lineHeight: 1.6 }}>“{sampleEdge.quote}”</blockquote>
+              <span className="lm-mono" style={{ fontSize: 12, color: "var(--lm-ink-72)" }}>Page {sampleEdge.page ?? 1} · Sample evidence</span>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
                 {SAMPLE_EDGES.map((e) => (
                   <button key={e.id} type="button" className="lm-btn" style={{ minHeight: 36, padding: "4px 12px", fontSize: 14 }} onClick={() => setSampleEdge(e)}>
@@ -388,8 +398,8 @@ export default function LandingPage({
 
         {/* 10. Closing CTA & Giant Wordmark Footer */}
         <section style={{ padding: "88px 24px 0", textAlign: "center" }}>
-          <h2 style={{ margin: "0 0 12px", fontSize: "clamp(32px, 4.2vw, 52px)" }}>Ready to read with clarity?</h2>
-          <p style={{ margin: "0 auto 24px", maxWidth: 560, fontSize: 18, color: "var(--lm-ink-72)" }}>
+          <h2 style={{ margin: "0 0 12px", fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.025em", fontSize: "clamp(34px, 4.2vw, 56px)" }}>Ready to read with clarity?</h2>
+          <p style={{ margin: "0 auto 24px", maxWidth: 560, fontFamily: "var(--font-sans)", fontSize: 17, lineHeight: 1.6, color: "var(--lm-ink-82)" }}>
             Start a local workspace on your own machine. No account or cloud key required.
           </p>
           <button type="button" className="lm-btn lm-btn--primary" onClick={onBegin}>Open {NAME}</button>

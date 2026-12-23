@@ -60,18 +60,38 @@ describe("Lumineer strict design system guards", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("enforces minimum 14px font-size across Lumineer stylesheets", () => {
+  it("enforces minimum 12px font-size across Lumineer stylesheets", () => {
     const offenders: string[] = [];
     for (const file of walk(resolve(root, "theme")).filter((f) => f.endsWith(".css"))) {
       const content = readFileSync(file, "utf8");
       for (const m of content.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)) {
-        if (Number(m[1]) < 14) offenders.push(`${file}: font-size ${m[1]}px`);
+        if (Number(m[1]) < 12) offenders.push(`${file}: font-size ${m[1]}px`);
       }
     }
     expect(offenders).toEqual([]);
   });
 
-  it("meets WCAG AA contrast >= 4.5:1 for primary text pairings in both themes", () => {
+  it("purges Bradley Hand and Kalam from Lumineer source and built assets", () => {
+    const offenders: string[] = [];
+    for (const file of walk(root)) {
+      const content = readFileSync(file, "utf8");
+      if (/bradley\s*hand|kalam/i.test(content)) {
+        offenders.push(file);
+      }
+    }
+    const assetsDir = resolve(process.cwd(), "dist/assets");
+    if (existsSync(assetsDir)) {
+      for (const f of readdirSync(assetsDir)) {
+        if (/\.(js|css)$/.test(f)) {
+          const text = readFileSync(join(assetsDir, f), "utf8");
+          if (/bradley\s*hand|kalam/i.test(text)) offenders.push(`dist/assets/${f}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("meets WCAG AA contrast >= 4.5:1 for primary and darkened muted text pairings in both themes", () => {
     expect(contrast("#243B32", "#F5F2EA")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#243B32", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#FFFFFF", "#477A60")).toBeGreaterThanOrEqual(4.5);
@@ -79,6 +99,9 @@ describe("Lumineer strict design system guards", () => {
     expect(contrast("#F5F2EA", "#151F1A")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#F5F2EA", "#202E26")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#151F1A", "#78B88C")).toBeGreaterThanOrEqual(4.5);
+    // color-mix(in srgb, #243B32 72%, #7C8278) ~= #3C4F45
+    expect(contrast("#3C4F45", "#F5F2EA")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#3C4F45", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
     // UI component contrast (>= 3:1)
     expect(contrast("#7C8278", "#F5F2EA")).toBeGreaterThanOrEqual(3.0);
   });

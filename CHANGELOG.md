@@ -1,10 +1,17 @@
 # Changelog
 
+## 1.2.1 (feat/lumineer-editorial-typography)
+
+### Changed
+- **Editorial 3-font typography upgrade:** Replaced the single handwriting fallback font with latin-only local `@fontsource-variable/newsreader@5.3.1` (`--font-display`, optical size + italic), `@fontsource-variable/plus-jakarta-sans@5.3.1` (`--font-sans`), and `@fontsource/ibm-plex-mono@5.3.2` (`--font-mono`, `400`/`500`/`600`) with metric-adjusted swap fallback faces under `.lm`.
+- **Landing, nav, dashboard & inner-route hierarchy:** Italicized *literature.* in hero H1, high-opsz cropped footer wordmark, 12px uppercase mono eyebrows/step/gate labels, vertically aligned floating pill nav with AA contrast `color-mix()` muted ink tokens, palette-matched scrollbars, `tabular-nums` KPIs/gauges/axes, and serif reading measure (`17px/1.7`) with dense `13px` sans tables on inner routes.
+- **Cascade fix:** Raised specificity on `.lm-pill.lm-eyebrow` and `.lm-pill.lm-mono` so pill badges retain `IBM Plex Mono`.
+
 ## 1.2.0 (feat/lumineer-ui)
 
 ### Added
 - **Lumineer brand rename (`frontend/src/brand.ts`):** Renamed all user-visible strings, page titles, OG meta tags, favicon, and default export filenames from ResearchMind to **Lumineer** while keeping `RM_*` env vars, API routes, Python modules, and database filenames unchanged (`docs/ui/rename.md`).
-- **Strict editorial design system (`frontend/src/lumineer/theme/`):** Warm Ivory + Forest Green palette only (9 allowed hexes, enforced by `palette-and-brand.test.ts`), scoped under `.lm` so legacy pages stay isolated; `"Bradley Hand ITC", "Bradley Hand", "Kalam", cursive` typography with bundled local `@fontsource/kalam@5.3.1` fallback and minimum `14px` text size.
+- **Strict editorial design system (`frontend/src/lumineer/theme/`):** Warm Ivory + Forest Green palette only (9 allowed hexes, enforced by `palette-and-brand.test.ts`), scoped under `.lm` so legacy pages stay isolated.
 - **10-section scroll-driven Landing Page (`frontend/src/lumineer/landing/LandingPage.tsx`):** Floating pill nav, kinetic hero with lazy WebGL lumen sphere (`HeroLumenScene`) and SVG fallback, audience strip, problem section, 9-step journey with human-decision gates, interactive sample citation demo, 8-checkpoint control showcase, 3 default-off privacy preview switches, sample literature graph, and giant cropped wordmark footer.
 - **Lumineer Shell & Bento Dashboard (`frontend/src/lumineer/shell/`, `dashboard/`):** Single-row floating pill header (`Ctrl+K`, `aria-live` job announcer), Cognify-layout bento grid wired strictly to real API data (`overview`, `workflow`, `graph`, `decisions`), semicircular evidence coverage gauge, activity chart, lazy 3D literature map (`Graph3D`), stage progress bar, evidence balance, and AI-suggestion Accept/Dismiss rows writing to the Decision Log only on explicit Accept.
 - **Reversible Cutover:** Switched default `uiMode` to `"lumineer"` while keeping `"legacy"` intact and 1-click selectable in **Settings → Appearance** (or via `VITE_RM_NEW_UI=false`).

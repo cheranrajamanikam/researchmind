@@ -84,7 +84,7 @@ export default function LumineerShell() {
 
         <header className="lm-shell-header lm-glass">
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <button type="button" onClick={() => nav("/dashboard")} style={{ background: "none", border: 0, cursor: "pointer", padding: 0 }}>
+            <button type="button" onClick={() => nav("/dashboard")} style={{ background: "none", border: 0, cursor: "pointer", padding: 0, display: "inline-flex", alignItems: "center", lineHeight: 1 }}>
               <LumineerLogo size={28} />
             </button>
             {projects.length > 0 && (
@@ -93,7 +93,7 @@ export default function LumineerShell() {
                 value={project?.id ?? ""}
                 onChange={(e) => selectProject(Number(e.target.value))}
                 className="lm-input"
-                style={{ minHeight: 34, width: "auto", maxWidth: 160, padding: "4px 10px", fontSize: 14, borderRadius: 999 }}
+                style={{ minHeight: 34, width: "auto", maxWidth: 160, padding: "0 10px", fontSize: 13, lineHeight: 1, borderRadius: 999 }}
               >
                 {projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>

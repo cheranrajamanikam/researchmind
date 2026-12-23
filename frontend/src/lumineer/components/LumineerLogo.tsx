@@ -19,7 +19,17 @@ export function LumineerLogo({ size = 34, showText = true }: { size?: number; sh
         <line x1="25.5" y1="15" x2="31" y2="12" stroke="var(--lm-soft)" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
       {showText && (
-        <span style={{ fontSize: 22, fontWeight: 700, letterSpacing: "0.01em", color: "var(--lm-ink)", lineHeight: 1 }}>
+        <span
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: 23,
+            fontWeight: 600,
+            fontOpticalSizing: "auto",
+            letterSpacing: "-0.03em",
+            color: "var(--lm-ink)",
+            lineHeight: 1,
+          }}
+        >
           {NAME}
         </span>
       )}
