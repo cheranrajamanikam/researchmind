@@ -134,18 +134,18 @@ export default function Dashboard() {
     <div style={{ display: "grid", gap: 22 }}>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16 }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: "clamp(34px, 4vw, 48px)", lineHeight: 1.08 }}>Research overview</h1>
-          <p style={{ margin: "6px 0 0", fontSize: 18, color: "var(--lm-ink-72)" }}>
+          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.025em", fontSize: "clamp(34px, 4vw, 48px)", lineHeight: 1.08 }}>Research overview</h1>
+          <p style={{ margin: "6px 0 0", fontFamily: "var(--font-sans)", fontSize: 15, color: "var(--lm-ink-72)" }}>
             {project?.name ?? o.project.name} · {o.privacy.online_discovery ? "Online discovery enabled" : "Local library only"}
           </p>
         </div>
         <div className="lm-glass" style={{ padding: 5, borderRadius: 999, display: "inline-flex", gap: 6 }}>
-          <button type="button" className="lm-btn lm-btn--primary" style={{ minHeight: 40, padding: "8px 18px", fontSize: 15 }} onClick={() => nav(nextStageRoute)}>
-            <Play size={16} aria-hidden="true" />
+          <button type="button" className="lm-btn lm-btn--primary" style={{ minHeight: 38, padding: "0 18px", fontSize: 14 }} onClick={() => nav(nextStageRoute)}>
+            <Play size={15} aria-hidden="true" />
             Run next stage
           </button>
-          <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 40, padding: "8px 18px", fontSize: 15 }} onClick={() => nav("/upload")}>
-            <Upload size={16} aria-hidden="true" />
+          <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 38, padding: "0 18px", fontSize: 14 }} onClick={() => nav("/upload")}>
+            <Upload size={15} aria-hidden="true" />
             Add papers
           </button>
         </div>
@@ -156,7 +156,7 @@ export default function Dashboard() {
         <div className="lm-span-4">
           <LumineerErrorBoundary label="Today's overview">
             <TiltCard className={activeJobs > 0 ? "lm-pulse" : ""}>
-              <h2 style={{ margin: "0 0 14px", fontSize: 22 }}>Today’s overview</h2>
+              <h2 className="lm-card-title" style={{ margin: "0 0 14px" }}>Today’s overview</h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 18 }}>
                 {[
                   ["Papers", o.stats.papers],
@@ -165,8 +165,8 @@ export default function Dashboard() {
                   ["Jobs in flight", activeJobs],
                 ].map(([label, val]) => (
                   <div key={String(label)} className="lm-glass" style={{ borderRadius: 14, padding: 12 }}>
-                    <span style={{ display: "block", fontSize: 14, color: "var(--lm-ink-72)" }}>{label}</span>
-                    <strong style={{ fontSize: 28, lineHeight: 1.1 }}>{val}</strong>
+                    <span style={{ display: "block", fontSize: 13, color: "var(--lm-ink-72)" }}>{label}</span>
+                    <strong className="lm-tabular" style={{ fontFamily: "var(--font-sans)", fontSize: 28, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>{val}</strong>
                   </div>
                 ))}
               </div>
@@ -182,7 +182,7 @@ export default function Dashboard() {
         <div className="lm-span-3">
           <LumineerErrorBoundary label="Evidence coverage">
             <TiltCard>
-              <h2 style={{ margin: "0 0 6px", fontSize: 22 }}>Evidence coverage</h2>
+              <h2 className="lm-card-title" style={{ margin: "0 0 6px" }}>Evidence coverage</h2>
               <div style={{ textAlign: "center", paddingTop: 6 }}>
                 <svg viewBox="0 0 220 120" role="img" aria-label={`Evidence coverage ${coverageRatio}%`} style={{ width: "100%", maxWidth: 210, height: "auto" }}>
                   <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="var(--lm-soft)" strokeWidth="18" strokeLinecap="round" />
@@ -195,15 +195,15 @@ export default function Dashboard() {
                     strokeDasharray="283"
                     strokeDashoffset={283 - (283 * coverageRatio) / 100}
                   />
-                  <text x="110" y="92" textAnchor="middle" fontSize="34" fontWeight="700" fill="var(--lm-ink)">
+                  <text x="110" y="92" textAnchor="middle" fontSize="34" fontWeight="600" fill="var(--lm-ink)" style={{ fontFamily: "var(--font-sans)", fontVariantNumeric: "tabular-nums" }}>
                     {coverageDenom > 0 ? `${coverageRatio}%` : "—"}
                   </text>
                 </svg>
-                <div style={{ fontSize: 15, color: "var(--lm-ink-72)" }}>
+                <div className="lm-tabular" style={{ fontSize: 14, color: "var(--lm-ink-72)" }}>
                   {verifiedCount} verified / {coverageDenom} reviewed
                 </div>
-                <div style={{ fontSize: 14, color: "var(--lm-ink-56)", marginTop: 4 }}>Analytical estimate, not proof</div>
-                <Link to="/extraction" style={{ display: "inline-block", marginTop: 8, fontSize: 14, color: "var(--lm-primary)", fontWeight: 700 }}>
+                <div className="lm-mono" style={{ fontSize: 12, color: "var(--lm-ink-56)", marginTop: 4 }}>Analytical estimate, not proof</div>
+                <Link to="/extraction" style={{ display: "inline-block", marginTop: 8, fontSize: 13, color: "var(--lm-primary)", fontWeight: 600 }}>
                   How this was computed
                 </Link>
               </div>
@@ -216,8 +216,8 @@ export default function Dashboard() {
           <LumineerErrorBoundary label="Activity overview">
             <TiltCard>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                <h2 style={{ margin: 0, fontSize: 22 }}>Activity snapshot</h2>
-                <span className="lm-pill">{o.stats.papers} papers</span>
+                <h2 className="lm-card-title" style={{ margin: 0 }}>Activity snapshot</h2>
+                <span className="lm-pill lm-mono lm-tabular" style={{ fontSize: 12 }}>{o.stats.papers} papers</span>
               </div>
               <svg viewBox="0 0 420 150" role="img" aria-label="Library activity chart" style={{ width: "100%", height: "auto", display: "block" }}>
                 {(() => {
@@ -234,7 +234,7 @@ export default function Dashboard() {
                       {coords.map((c, i) => (
                         <g key={c.label} onMouseEnter={() => setHoverIdx(i)} onMouseLeave={() => setHoverIdx(null)} style={{ cursor: "pointer" }}>
                           <circle cx={c.x} cy={c.y} r={hoverIdx === i ? 8 : 5} fill="var(--lm-primary)" />
-                          <text x={c.x} y={138} textAnchor="middle" fontSize="14" fill="var(--lm-ink-72)">{c.label}</text>
+                          <text x={c.x} y={138} textAnchor="middle" fontSize="12" fill="var(--lm-ink-72)" style={{ fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{c.label}</text>
                         </g>
                       ))}
                     </>
@@ -242,7 +242,7 @@ export default function Dashboard() {
                 })()}
               </svg>
               {hoverIdx !== null && activitySeries[hoverIdx] && (
-                <div style={{ fontSize: 14, color: "var(--lm-ink-72)", textAlign: "right" }}>
+                <div className="lm-mono lm-tabular" style={{ fontSize: 12, color: "var(--lm-ink-72)", textAlign: "right" }}>
                   {activitySeries[hoverIdx].label}: <b>{activitySeries[hoverIdx].value}</b>
                 </div>
               )}
@@ -255,8 +255,8 @@ export default function Dashboard() {
           <LumineerErrorBoundary label="Live literature map">
             <TiltCard glow maxDeg={3}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
-                <h2 style={{ margin: 0, fontSize: 22, display: "inline-flex", alignItems: "center", gap: 8 }}><Compass size={20} aria-hidden="true" />Live literature map</h2>
-                <Link className="lm-btn" style={{ minHeight: 36, padding: "4px 14px", fontSize: 14 }} to="/graph">Open full graph</Link>
+                <h2 className="lm-card-title" style={{ margin: 0, display: "inline-flex", alignItems: "center", gap: 8 }}><Compass size={18} aria-hidden="true" />Live literature map</h2>
+                <Link className="lm-btn" style={{ minHeight: 34, padding: "0 14px", fontSize: 13 }} to="/graph">Open full graph</Link>
               </div>
               {(!graph.data || graph.data.nodes.length === 0) ? (
                 <LmEmpty
@@ -280,17 +280,17 @@ export default function Dashboard() {
                   ) : (
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, padding: "20px 0" }}>
                       {graph.data.edges.slice(0, 8).map((e) => (
-                        <button key={e.id} type="button" className="lm-btn" style={{ minHeight: 36, fontSize: 14 }} onClick={() => onSelectEdge(e)}>
+                        <button key={e.id} type="button" className="lm-btn lm-mono" style={{ minHeight: 34, fontSize: 12 }} onClick={() => onSelectEdge(e)}>
                           {e.relation} · p.{e.page ?? 1}
                         </button>
                       ))}
                     </div>
                   )}
                   <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
-                    <span className="lm-pill">Clusters: {graph.data.clusters.length}</span>
-                    <span className="lm-pill">Seminal: {graph.data.seminal.length}</span>
-                    <span className="lm-pill">Gaps: {o.gaps.length}</span>
-                    <span style={{ fontSize: 14, color: "var(--lm-ink-56)", alignSelf: "center" }}>Analytical estimate, not proof</span>
+                    <span className="lm-pill lm-mono lm-tabular" style={{ fontSize: 12 }}>Clusters: {graph.data.clusters.length}</span>
+                    <span className="lm-pill lm-mono lm-tabular" style={{ fontSize: 12 }}>Seminal: {graph.data.seminal.length}</span>
+                    <span className="lm-pill lm-mono lm-tabular" style={{ fontSize: 12 }}>Gaps: {o.gaps.length}</span>
+                    <span className="lm-mono" style={{ fontSize: 12, color: "var(--lm-ink-56)", alignSelf: "center" }}>Analytical estimate, not proof</span>
                   </div>
                 </div>
               )}
@@ -303,14 +303,14 @@ export default function Dashboard() {
           <LumineerErrorBoundary label="Stage progress">
             <TiltCard>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                <h2 style={{ margin: 0, fontSize: 22 }}>Stage progress</h2>
-                <strong style={{ fontSize: 26 }}>{completedCheckpoints}/{totalCheckpoints}</strong>
+                <h2 className="lm-card-title" style={{ margin: 0 }}>Stage progress</h2>
+                <strong className="lm-tabular" style={{ fontFamily: "var(--font-sans)", fontSize: 24, fontWeight: 600 }}>{completedCheckpoints}/{totalCheckpoints}</strong>
               </div>
               <div role="progressbar" aria-label="Workflow stage progress" aria-valuenow={stagePct} aria-valuemin={0} aria-valuemax={100} style={{ height: 14, borderRadius: 999, background: "var(--lm-soft)", overflow: "hidden", margin: "14px 0 8px" }}>
                 <div style={{ width: `${stagePct}%`, height: "100%", background: "var(--lm-primary)", borderRadius: 999, transition: "width 420ms ease" }} />
               </div>
-              <p style={{ margin: 0, fontSize: 15, color: "var(--lm-ink-72)" }}>
-                Current state: <b>{wf.data?.state ?? "draft_brief"}</b> · Checkpoint gates require explicit approval.
+              <p style={{ margin: 0, fontSize: 14, color: "var(--lm-ink-72)" }}>
+                Current state: <code className="lm-mono" style={{ fontSize: 12 }}>{wf.data?.state ?? "draft_brief"}</code> · Checkpoint gates require explicit approval.
               </p>
             </TiltCard>
           </LumineerErrorBoundary>
@@ -318,15 +318,15 @@ export default function Dashboard() {
           <LumineerErrorBoundary label="Evidence balance">
             <TiltCard>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                <h2 style={{ margin: 0, fontSize: 22 }}>Evidence balance</h2>
-                <span style={{ fontSize: 15, color: "var(--lm-ink-72)" }}>{verifiedCount} vs {flaggedCount} flagged</span>
+                <h2 className="lm-card-title" style={{ margin: 0 }}>Evidence balance</h2>
+                <span className="lm-mono lm-tabular" style={{ fontSize: 12, color: "var(--lm-ink-72)" }}>{verifiedCount} vs {flaggedCount} flagged</span>
               </div>
-              <div style={{ height: 22, borderRadius: 999, background: "var(--lm-soft)", overflow: "hidden", display: "flex", margin: "14px 0 8px" }}>
+              <div style={{ height: 20, borderRadius: 999, background: "var(--lm-soft)", overflow: "hidden", display: "flex", margin: "14px 0 8px" }}>
                 <div style={{ width: `${coverageRatio}%`, background: "var(--lm-primary)", height: "100%" }} />
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14 }}>
+              <div className="lm-tabular" style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
                 <span>Verified: <b>{verifiedCount}</b></span>
-                <Link to="/extraction" style={{ color: "var(--lm-primary)", fontWeight: 700 }}>Inspect {flaggedCount} flagged</Link>
+                <Link to="/extraction" style={{ color: "var(--lm-primary)", fontWeight: 600 }}>Inspect {flaggedCount} flagged</Link>
               </div>
             </TiltCard>
           </LumineerErrorBoundary>
@@ -337,8 +337,8 @@ export default function Dashboard() {
           <LumineerErrorBoundary label="Suggested next steps">
             <div className="lm-card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14, flexWrap: "wrap", gap: 8 }}>
-                <h2 style={{ margin: 0, fontSize: 22 }}>Suggested next steps</h2>
-                <span className="lm-pill"><FileText size={14} aria-hidden="true" /> AI suggestion · human decides</span>
+                <h2 className="lm-card-title" style={{ margin: 0 }}>Suggested next steps</h2>
+                <span className="lm-pill lm-eyebrow"><FileText size={13} aria-hidden="true" /> AI suggestion · human decides</span>
               </div>
               {suggestions.length === 0 ? (
                 <LmEmpty title="Nothing waiting right now" text="All visible checks are clear for this project. Continue writing or run an evaluation." />
@@ -362,8 +362,8 @@ export default function Dashboard() {
                         }}
                       >
                         <div>
-                          <b style={{ fontSize: 17 }}>{s.title}</b>
-                          <p style={{ margin: "2px 0 0", fontSize: 15, color: "var(--lm-ink-72)" }}>{s.detail}</p>
+                          <b style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600 }}>{s.title}</b>
+                          <p style={{ margin: "2px 0 0", fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--lm-ink-72)" }}>{s.detail}</p>
                         </div>
                         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                           {done ? (
