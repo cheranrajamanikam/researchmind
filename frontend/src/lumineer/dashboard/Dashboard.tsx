@@ -255,7 +255,7 @@ export default function Dashboard() {
           <LumineerErrorBoundary label="Live literature map">
             <TiltCard glow maxDeg={3}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
-                <h2 style={{ margin: 0, fontSize: 22 }}><Compass size={20} style={{ verticalAlign: "-3px", marginRight: 6 }} aria-hidden="true" />Live literature map</h2>
+                <h2 style={{ margin: 0, fontSize: 22, display: "inline-flex", alignItems: "center", gap: 8 }}><Compass size={20} aria-hidden="true" />Live literature map</h2>
                 <Link className="lm-btn" style={{ minHeight: 36, padding: "4px 14px", fontSize: 14 }} to="/graph">Open full graph</Link>
               </div>
               {(!graph.data || graph.data.nodes.length === 0) ? (
@@ -306,7 +306,7 @@ export default function Dashboard() {
                 <h2 style={{ margin: 0, fontSize: 22 }}>Stage progress</h2>
                 <strong style={{ fontSize: 26 }}>{completedCheckpoints}/{totalCheckpoints}</strong>
               </div>
-              <div role="progressbar" aria-valuenow={stagePct} aria-valuemin={0} aria-valuemax={100} style={{ height: 14, borderRadius: 999, background: "var(--lm-soft)", overflow: "hidden", margin: "14px 0 8px" }}>
+              <div role="progressbar" aria-label="Workflow stage progress" aria-valuenow={stagePct} aria-valuemin={0} aria-valuemax={100} style={{ height: 14, borderRadius: 999, background: "var(--lm-soft)", overflow: "hidden", margin: "14px 0 8px" }}>
                 <div style={{ width: `${stagePct}%`, height: "100%", background: "var(--lm-primary)", borderRadius: 999, transition: "width 420ms ease" }} />
               </div>
               <p style={{ margin: 0, fontSize: 15, color: "var(--lm-ink-72)" }}>

@@ -139,7 +139,7 @@ export default function LandingPage({
           <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 38, padding: "6px 10px" }} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={toggleTheme}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 38, padding: "6px 14px", fontSize: 15 }} onClick={onSignIn}>Sign in</button>
+          <button type="button" className="lm-btn lm-btn--ghost lm-nav-signin" style={{ minHeight: 38, padding: "6px 14px", fontSize: 15 }} onClick={onSignIn}>Sign in</button>
           <button type="button" className="lm-btn lm-btn--primary" style={{ minHeight: 40, padding: "8px 18px", fontSize: 15 }} onClick={onBegin}>Begin a project</button>
         </div>
       </header>

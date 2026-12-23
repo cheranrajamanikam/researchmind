@@ -133,7 +133,7 @@ export default function Graph3D({
   if (hidden) return <div style={{ height }} aria-hidden="true" />;
 
   return (
-    <div style={{ width: "100%", height }} aria-label="Interactive 3D literature map">
+    <div role="region" aria-label="Interactive 3D literature map" style={{ width: "100%", height }}>
       <Canvas
         camera={{ position: [0, 0.2, 5.2], fov: 44 }}
         frameloop={reduceMotion ? "demand" : "always"}

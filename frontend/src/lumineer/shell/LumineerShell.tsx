@@ -83,9 +83,9 @@ export default function LumineerShell() {
         </span>
 
         <header className="lm-shell-header lm-glass">
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <button type="button" onClick={() => nav("/dashboard")} style={{ background: "none", border: 0, cursor: "pointer", padding: 0 }}>
-              <LumineerLogo size={30} />
+              <LumineerLogo size={28} />
             </button>
             {projects.length > 0 && (
               <select
@@ -93,7 +93,7 @@ export default function LumineerShell() {
                 value={project?.id ?? ""}
                 onChange={(e) => selectProject(Number(e.target.value))}
                 className="lm-input"
-                style={{ minHeight: 36, width: "auto", maxWidth: 200, padding: "4px 10px", fontSize: 14, borderRadius: 999 }}
+                style={{ minHeight: 34, width: "auto", maxWidth: 160, padding: "4px 10px", fontSize: 14, borderRadius: 999 }}
               >
                 {projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
@@ -118,22 +118,22 @@ export default function LumineerShell() {
             })}
           </nav>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8, position: "relative" }}>
-            <span className="lm-pill" style={{ fontSize: 14, padding: "5px 12px" }} role="status">
+          <div style={{ display: "flex", alignItems: "center", gap: 6, position: "relative" }}>
+            <span className="lm-pill" style={{ fontSize: 14, padding: "4px 10px" }} role="status">
               {online ? <Wifi size={14} aria-hidden="true" /> : <Archive size={14} aria-hidden="true" />}
-              {online ? "Online discovery active" : "Local mode"}
+              {online ? "Online" : "Local mode"}
             </span>
 
             <div style={{ position: "relative" }}>
               <button
                 type="button"
                 className="lm-btn lm-btn--ghost"
-                style={{ minHeight: 38, padding: "6px 12px", fontSize: 14 }}
+                style={{ minHeight: 34, padding: "5px 10px", fontSize: 14 }}
                 aria-expanded={menuOpen}
                 onClick={() => { setMenuOpen((v) => !v); setBellOpen(false); setAcctOpen(false); }}
               >
                 <Menu size={16} aria-hidden="true" />
-                <span>All pages</span>
+                <span>Pages</span>
                 <ChevronDown size={14} aria-hidden="true" />
               </button>
               {menuOpen && (
@@ -207,7 +207,7 @@ export default function LumineerShell() {
                 type="button"
                 className="lm-pill"
                 style={{ cursor: "pointer", padding: "6px 12px" }}
-                aria-label="Account menu"
+                aria-label={`${initials(userName || "Me")} account menu`}
                 aria-expanded={acctOpen}
                 onClick={() => { setAcctOpen((v) => !v); setMenuOpen(false); setBellOpen(false); }}
               >
