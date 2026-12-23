@@ -4,6 +4,7 @@ import type { AppSettings, OllamaStatus, Paper, Project } from "@/api/types";
 import { usePolling } from "@/api/hooks";
 
 type AuthPhase = "loading" | "unreachable" | "setup" | "login" | "ready";
+export type UiMode = "legacy" | "lumineer";
 export interface Toast { id: number; message: string; kind: "ok" | "error" }
 
 interface Ctx {
@@ -31,6 +32,12 @@ interface Ctx {
 
   dark: boolean;
   toggleTheme: () => void;
+  uiMode: UiMode;
+  setUiMode: (m: UiMode) => void;
+  reduceMotion: boolean;
+  setReduceMotion: (v: boolean) => void;
+  reduceTransparency: boolean;
+  setReduceTransparency: (v: boolean) => void;
 
   toasts: Toast[];
   toast: (message: string, kind?: Toast["kind"]) => void;
@@ -44,6 +51,9 @@ interface Ctx {
 const AppCtx = createContext<Ctx | null>(null);
 const PROJECT_KEY = "rm_project";
 const THEME_KEY = "rm_theme";
+const UI_MODE_KEY = "rm_ui_mode";
+const REDUCE_MOTION_KEY = "rm_reduce_motion";
+const REDUCE_TRANSPARENCY_KEY = "rm_reduce_transparency";
 
 function readStore(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -68,18 +78,46 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (v) return v === "dark";
     return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches === true;
   });
+  const [uiMode, setUiModeState] = useState<UiMode>(() => {
+    const v = readStore(UI_MODE_KEY);
+    if (v === "legacy" || v === "lumineer") return v;
+    return import.meta.env.VITE_RM_NEW_UI === "true" ? "lumineer" : "legacy";
+  });
+  const [reduceMotion, setReduceMotionState] = useState<boolean>(() => {
+    const v = readStore(REDUCE_MOTION_KEY);
+    if (v === "true" || v === "false") return v === "true";
+    return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  });
+  const [reduceTransparency, setReduceTransparencyState] = useState<boolean>(() => readStore(REDUCE_TRANSPARENCY_KEY) === "true");
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const toastId = useRef(0);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    document.documentElement.style.colorScheme = dark ? "dark" : "light";
-  }, [dark]);
+    const el = document.documentElement;
+    el.classList.toggle("dark", dark);
+    el.classList.toggle("lm", uiMode === "lumineer");
+    el.classList.toggle("lm-dark", uiMode === "lumineer" && dark);
+    el.classList.toggle("lm-reduce-motion", reduceMotion);
+    el.classList.toggle("lm-reduce-transparency", reduceTransparency);
+    el.style.colorScheme = dark ? "dark" : "light";
+  }, [dark, uiMode, reduceMotion, reduceTransparency]);
 
   const toggleTheme = useCallback(() => {
     setDark((d) => { writeStore(THEME_KEY, d ? "light" : "dark"); return !d; });
+  }, []);
+  const setUiMode = useCallback((m: UiMode) => {
+    writeStore(UI_MODE_KEY, m);
+    setUiModeState(m);
+  }, []);
+  const setReduceMotion = useCallback((v: boolean) => {
+    writeStore(REDUCE_MOTION_KEY, v ? "true" : "false");
+    setReduceMotionState(v);
+  }, []);
+  const setReduceTransparency = useCallback((v: boolean) => {
+    writeStore(REDUCE_TRANSPARENCY_KEY, v ? "true" : "false");
+    setReduceTransparencyState(v);
   }, []);
 
   const toast = useCallback((message: string, kind: Toast["kind"] = "ok") => {
@@ -193,7 +231,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     projects, project, projectId, selectProject, refreshProjects,
     settings, saveSettings, ollama, refreshOllama,
     jobs, activeJobs, refreshJobs,
-    dark, toggleTheme, toasts, toast,
+    dark, toggleTheme, uiMode, setUiMode, reduceMotion, setReduceMotion, reduceTransparency, setReduceTransparency, toasts, toast,
     copilotOpen, setCopilotOpen, evidenceOpen, setEvidenceOpen,
   };
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
