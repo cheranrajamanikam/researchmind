@@ -22,7 +22,11 @@ The redesigned **Lumineer** interface is the default UI mode, with the previous 
   - Light: background `#F5F2EA`, surface `#FFFFFF`, ink `#243B32`, primary `#477A60`, soft `#D6E2D6`, muted `#7C8278`.
   - Dark: background `#151F1A`, surface `#202E26`, accent `#78B88C` (text derived from `#F5F2EA`).
   - All glass tints, borders, shadows, and focus rings are derived via opacity or `color-mix()`. Zero other hues are used in `frontend/src/lumineer/`.
-- **Typeface:** `"Bradley Hand ITC", "Bradley Hand", "Kalam", cursive` (`@fontsource/kalam` bundled locally as a free fallback; zero CDN/third-party requests). Body `>= 17px`, UI labels `>= 15px bold`, minimum text size `14px`.
+- **Typography (3-font editorial stack, latin-only local `@fontsource`):**
+  - Display & long-form reading: `Newsreader Variable` (`@fontsource-variable/newsreader@5.3.1`, optical size + normal/italic).
+  - UI & body: `Plus Jakarta Sans Variable` (`@fontsource-variable/plus-jakarta-sans@5.3.1`, `wght`).
+  - Metadata, eyebrows, citations, timestamps: `IBM Plex Mono` (`@fontsource/ibm-plex-mono@5.3.2`, weights `400`/`500`/`600`).
+  - Zero CDN/third-party font requests; metric-adjusted fallback `@font-face` rules with `font-display: swap`.
 - **Accessibility & Motion:** Supports OS and in-app **Reduce motion** and **Reduce transparency** toggles in **Settings → Appearance**. Solid fallbacks apply when `backdrop-filter` is unsupported or transparency is reduced.
 - **Lazy 3D & WebGL fallback:** Three.js / React Three Fiber scenes (`HeroLumenScene`, `Graph3D`) are code-split and load only on demand when WebGL is available and reduced motion is off; devices without WebGL render static SVG/2D fallbacks with zero errors.
 - **Honest branding:** See [docs/ui/rename.md](docs/ui/rename.md), [docs/ui/parity.md](docs/ui/parity.md), and [docs/ui/PERFORMANCE.md](docs/ui/PERFORMANCE.md).
