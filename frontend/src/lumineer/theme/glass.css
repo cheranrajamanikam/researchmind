@@ -1,17 +1,42 @@
-/* Lumineer glass utilities, typography scale (min 14px), and scoped legacy page skinning under .lm */
+/* Lumineer glass utilities, editorial 3-font typography scale, and scoped inner-page skinning under .lm */
 
 .lm,
 .lm body {
   background: var(--lm-bg);
   color: var(--lm-ink);
-  font-family: var(--lm-font);
-  font-size: 17px;
+  font-family: var(--font-sans);
+  font-size: 16px;
   line-height: 1.55;
-  letter-spacing: 0.012em;
+  letter-spacing: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lm-border-strong) transparent;
+}
+
+.lm ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.lm ::-webkit-scrollbar-track {
+  background: var(--lm-bg);
+}
+
+.lm ::-webkit-scrollbar-thumb {
+  background: var(--lm-border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--lm-bg);
+}
+
+.lm ::-webkit-scrollbar-thumb:hover {
+  background: var(--lm-primary);
 }
 
 .lm h1,
-.lm h2,
+.lm h2 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
 .lm h3,
 .lm h4,
 .lm button,
@@ -19,10 +44,40 @@
 .lm select,
 .lm textarea,
 .lm small,
-.lm label,
+.lm label {
+  font-family: var(--font-sans);
+}
+
 .lm code,
-.lm kbd {
-  font-family: var(--lm-font);
+.lm kbd,
+.lm time {
+  font-family: var(--font-mono);
+}
+
+.lm-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.lm-sans {
+  font-family: var(--font-sans);
+}
+
+.lm-mono {
+  font-family: var(--font-mono);
+}
+
+.lm-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lm-tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 .lm :focus-visible {
@@ -30,13 +85,16 @@
   outline-offset: 2px;
 }
 
-/* Enforce readable minimum font sizes across Lumineer mode */
+/* Readable baseline sizes across Lumineer mode */
 .lm small,
 .lm .muted,
 .lm .pill,
-.lm .eyebrow,
 .lm .disclaimer {
-  font-size: 14px;
+  font-size: 13px;
+}
+
+.lm .eyebrow {
+  font-size: 12px;
 }
 
 .lm .button,
