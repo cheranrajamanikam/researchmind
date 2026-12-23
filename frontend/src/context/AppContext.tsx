@@ -81,7 +81,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [uiMode, setUiModeState] = useState<UiMode>(() => {
     const v = readStore(UI_MODE_KEY);
     if (v === "legacy" || v === "lumineer") return v;
-    return import.meta.env.VITE_RM_NEW_UI === "true" ? "lumineer" : "legacy";
+    return import.meta.env.VITE_RM_NEW_UI === "false" ? "legacy" : "lumineer";
   });
   const [reduceMotion, setReduceMotionState] = useState<boolean>(() => {
     const v = readStore(REDUCE_MOTION_KEY);
