@@ -134,10 +134,15 @@ test.describe("Lumineer editorial UI, landing, dashboard, a11y, fault & soak", (
       };
     });
 
-    // Typography guard: Bradley Hand ITC requested first, no visible text < 14px
+    // Typography guard: Newsreader display, Plus Jakarta Sans UI/body, IBM Plex Mono eyebrow, >= 12px
     const typo = await page.evaluate(() => {
       const bodyFont = getComputedStyle(document.body).fontFamily;
       const h1Font = getComputedStyle(document.querySelector("h1")!).fontFamily;
+      const eyebrow = Array.from(document.querySelectorAll("span")).find((el) =>
+        (el.textContent ?? "").includes("Local-first"),
+      );
+      const eyebrowFont = eyebrow ? getComputedStyle(eyebrow).fontFamily : "";
+      const footerFont = getComputedStyle(document.querySelector(".lm-wordmark-huge")!).fontFamily;
       const smallNodes: string[] = [];
       for (const el of document.querySelectorAll("main p, main a, main button, main span, main h1, main h2, main h3, footer a, footer span")) {
         const rect = el.getBoundingClientRect();
@@ -145,12 +150,16 @@ test.describe("Lumineer editorial UI, landing, dashboard, a11y, fault & soak", (
         const txt = (el.textContent ?? "").trim();
         if (!txt) continue;
         const sz = parseFloat(getComputedStyle(el).fontSize);
-        if (sz < 14) smallNodes.push(`${el.tagName} (${sz}px): ${txt.slice(0, 30)}`);
+        if (sz < 12) smallNodes.push(`${el.tagName} (${sz}px): ${txt.slice(0, 30)}`);
       }
-      return { bodyFont, h1Font, smallNodes };
+      return { bodyFont, h1Font, eyebrowFont, footerFont, smallNodes };
     });
-    expect(typo.bodyFont).toMatch(/^"?Bradley Hand ITC"?/i);
-    expect(typo.h1Font).toMatch(/^"?Bradley Hand ITC"?/i);
+    expect(typo.h1Font).toMatch(/Newsreader/i);
+    expect(typo.footerFont).toMatch(/Newsreader/i);
+    expect(typo.bodyFont).toMatch(/Plus Jakarta Sans/i);
+    expect(typo.eyebrowFont).toMatch(/IBM Plex Mono/i);
+    expect(typo.bodyFont).not.toMatch(/Bradley Hand|Kalam/i);
+    expect(typo.h1Font).not.toMatch(/Bradley Hand|Kalam/i);
     expect(typo.smallNodes).toEqual([]);
 
     // Copy honesty & interactive sample citation & default-off privacy preview switches
@@ -287,20 +296,42 @@ test.describe("Lumineer editorial UI, landing, dashboard, a11y, fault & soak", (
     await expect(page.getByText(`${completedCp}/${wf.checkpoints.length}`)).toBeVisible();
     await expect(page.getByText(String(overview.stats.fields_extracted)).first()).toBeVisible();
 
-    // Dashboard screenshots & axe-core in light and dark
-    await page.setViewportSize({ width: 1440, height: 900 });
+    // Dashboard computed-font checks: Newsreader H1, Plus Jakarta Sans card header, IBM Plex Mono metadata
+    const dashTypo = await page.evaluate(() => {
+      const h1Font = getComputedStyle(document.querySelector("h1")!).fontFamily;
+      const cardH2 = Array.from(document.querySelectorAll("h2")).find((el) =>
+        (el.textContent ?? "").includes("Today"),
+      );
+      const cardH2Font = cardH2 ? getComputedStyle(cardH2).fontFamily : "";
+      const monoMeta = Array.from(document.querySelectorAll("div, span")).find((el) =>
+        (el.textContent ?? "").trim() === "Analytical estimate, not proof",
+      );
+      const monoFont = monoMeta ? getComputedStyle(monoMeta).fontFamily : "";
+      return { h1Font, cardH2Font, monoFont };
+    });
+    expect(dashTypo.h1Font).toMatch(/Newsreader/i);
+    expect(dashTypo.cardH2Font).toMatch(/Plus Jakarta Sans/i);
+    expect(dashTypo.monoFont).toMatch(/IBM Plex Mono/i);
+
+    // Dashboard screenshots & axe-core in light and dark (1440x900 and 390x844)
     for (const theme of ["light", "dark"] as const) {
       await page.evaluate((th) => {
         window.localStorage.setItem("rm_theme", th);
         document.documentElement.classList.toggle("lm-dark", th === "dark");
         document.documentElement.classList.toggle("dark", th === "dark");
       }, theme);
+      await page.setViewportSize({ width: 1440, height: 900 });
       await page.waitForTimeout(300);
       await page.screenshot({ path: path.join(SHOT_DIR, `dashboard-1440x900-${theme}.png`), animations: "disabled" });
       const axe = await new AxeBuilder({ page }).analyze();
       const severe = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(severe, `Dashboard axe violations (${theme}): ${JSON.stringify(severe.map((s) => ({ id: s.id, impact: s.impact, nodes: s.nodes.length })))}`).toEqual([]);
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: path.join(SHOT_DIR, `dashboard-390x844-${theme}.png`), animations: "disabled" });
     }
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     // Visit all static routes + dynamic routes in Lumineer mode
     await page.evaluate(() => {
