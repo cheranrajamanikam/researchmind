@@ -63,11 +63,13 @@
   font-family: var(--font-sans);
 }
 
-.lm-mono {
+.lm-mono,
+.lm-pill.lm-mono {
   font-family: var(--font-mono);
 }
 
-.lm-eyebrow {
+.lm-eyebrow,
+.lm-pill.lm-eyebrow {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
