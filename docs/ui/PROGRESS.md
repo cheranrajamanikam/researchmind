@@ -4,8 +4,8 @@ Branch: `feat/lumineer-ui` (branched from Stage 0 baseline `8eb95e4`)
 
 | Stage | Status | Evidence | Next Step |
 |---|---|---|---|
-| Stage 0 — Baseline & Plan | `in_progress` | Branch `feat/lumineer-ui` created from clean `8eb95e4` (30 screenshots, `openapi.json`, `frontend-api-calls.txt`, `lockfile-hashes.txt`, `pip-freeze.txt`, `npm-ls.txt`, `legacy-baseline.spec.ts`); `.gitignore` updated | Run baseline build, `--check`, and legacy Playwright oracle |
-| Stage 1 — Rename & Foundation | `pending` | — | Pin deps, `brand.ts` rename, `uiMode` + motion/transparency prefs, `.lm` tokens/glass/Kalam fallback, logo/components, palette/brand/contrast tests |
-| Stage 2 — Editorial Landing Page | `pending` | — | Lazy 3D lumen hero + 10-section scroll landing page + tests |
-| Stage 3 — Bento Dashboard & App Shell | `pending` | — | `LumineerShell`, Cognify-style bento `Dashboard` wired to real APIs, `Graph3D`, tests |
-| Stage 4 — Proof, Cutover & GitHub Delivery | `pending` | — | Playwright E2E, axe-core, responsive screenshots, perf, fault/soak tests, cutover, docs, push |
+| Stage 0 — Baseline & Plan | `done` | `8eb95e4` + `757d3a1`: 30 baseline screenshots, `openapi.json`, `frontend-api-calls.txt`, `lockfile-hashes.txt`, `pip-freeze.txt`, `npm-ls.txt`, `legacy-baseline.spec.ts` passing (`85` backend + `24` frontend, main JS `142.50 kB` gzip) | — |
+| Stage 1 — Rename & Foundation | `done` | `1c6eb94`, `e260157`, `7e0cd72`, `269ed09`, `494f158`: pinned deps (single deduped `react@19.3.0`), `brand.ts` + 18 renamed UI strings, `uiMode` + motion/transparency prefs, `.lm` tokens/glass/Kalam fallback, logo & shared components; `palette-and-brand.test.ts` 4/4 passed across all built JS chunks | — |
+| Stage 2 — Editorial Landing Page | `done` | `0affa9e`, `ae24f00`, `df709a2`: lazy R3F lumen hero + `Graph3D`, 10-section scroll landing page with WebGL-off fallback & responsive mobile nav; `landing.test.tsx` passed | — |
+| Stage 3 — Bento Dashboard & App Shell | `done` | `0199d18`, `4756731`, `62ccfd8`: `LumineerShell` (`Ctrl+K`, `aria-live`), Cognify-layout bento `Dashboard` wired to real APIs, lazy `LumineerRoot` in `App.tsx`; Vitest 6/6 files (30/30 tests) passed, main JS `124.54 kB` gzip | Stage 4 E2E, a11y, screenshots, perf, cutover |
+| Stage 4 — Proof, Cutover & GitHub Delivery | `in_progress` | — | Write & run `e2e/lumineer.spec.ts`, capture responsive screenshots, axe-core, perf, fault & soak tests, cutover default `uiMode`, update docs, push |
