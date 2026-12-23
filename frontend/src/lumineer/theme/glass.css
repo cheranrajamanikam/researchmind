@@ -183,8 +183,10 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: var(--lm-radius-pill);
-  font-size: 15px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
   background: var(--lm-soft);
   color: var(--lm-ink);
   border: 1px solid var(--lm-border);
@@ -196,14 +198,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 22px;
+  min-height: 42px;
+  padding: 10px 20px;
   border-radius: var(--lm-radius-pill);
   border: 1px solid var(--lm-border-strong);
   background: var(--lm-surface-glass);
   color: var(--lm-ink);
-  font-size: 16px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
   transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
@@ -336,15 +340,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 7px 12px;
   border-radius: var(--lm-radius-pill);
   border: 0;
   background: transparent;
   color: var(--lm-ink-72);
+  font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.lm-tab:hover {
+  color: var(--lm-ink);
 }
 
 .lm-tab.active {
@@ -433,13 +443,35 @@
   transform: translateX(-50%);
   z-index: 45;
   width: min(1160px, calc(100% - 28px));
-  padding: 10px 20px;
+  padding: 9px 18px;
   border-radius: var(--lm-radius-pill);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  line-height: 1;
   transition: padding 220ms ease, width 220ms ease, box-shadow 220ms ease;
+}
+
+.lm-nav a,
+.lm-nav button {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.lm-nav-links a {
+  color: var(--lm-ink-72);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  transition: color 160ms ease;
+}
+
+.lm-nav-links a:hover {
+  color: var(--lm-ink);
 }
 
 .lm-nav--compact {

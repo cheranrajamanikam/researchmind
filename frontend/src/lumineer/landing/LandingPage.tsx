@@ -129,18 +129,18 @@ export default function LandingPage({
         <a href="#top" style={{ textDecoration: "none" }} aria-label={`${NAME} home`}>
           <LumineerLogo size={32} />
         </a>
-        <nav className="lm-nav-links" aria-label="Landing sections" style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}>
-          <a href="#evidence" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>Features</a>
-          <a href="#journey" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>Workflow</a>
-          <a href="#privacy" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>Privacy</a>
-          <a href="#audience" style={{ color: "var(--lm-ink-72)", textDecoration: "none", fontSize: 15, fontWeight: 700 }}>For researchers</a>
+        <nav className="lm-nav-links" aria-label="Landing sections" style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "center" }}>
+          <a href="#evidence">Features</a>
+          <a href="#journey">Workflow</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#audience">For researchers</a>
         </nav>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 38, padding: "6px 10px" }} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={toggleTheme}>
+          <button type="button" className="lm-btn lm-btn--ghost" style={{ minHeight: 38, padding: "0 10px" }} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={toggleTheme}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <button type="button" className="lm-btn lm-btn--ghost lm-nav-signin" style={{ minHeight: 38, padding: "6px 14px", fontSize: 15 }} onClick={onSignIn}>Sign in</button>
-          <button type="button" className="lm-btn lm-btn--primary" style={{ minHeight: 40, padding: "8px 18px", fontSize: 15 }} onClick={onBegin}>Begin a project</button>
+          <button type="button" className="lm-btn lm-btn--ghost lm-nav-signin" style={{ minHeight: 38, padding: "0 14px", fontSize: 14 }} onClick={onSignIn}>Sign in</button>
+          <button type="button" className="lm-btn lm-btn--primary" style={{ minHeight: 38, padding: "0 18px", fontSize: 14 }} onClick={onBegin}>Begin a project</button>
         </div>
       </header>
 
