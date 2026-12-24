@@ -71,6 +71,7 @@ def create_app() -> FastAPI:
     api = APIRouter(prefix="/api")
     api.include_router(system.public)
     api.include_router(auth.router)
+    api.include_router(papers.file_router)
     for mod in (system, projects, papers, search, threads, analysis, workflow, brief, topics, survey, graph, manuscript, diagnostics):
         api.include_router(mod.router)
     app.include_router(api)

@@ -53,10 +53,36 @@ def _extract_token(request: Request) -> str | None:
     auth = request.headers.get("authorization", "")
     if auth.lower().startswith("bearer "):
         return auth[7:].strip()
-    # PDF/file endpoints opened in a new tab cannot send headers; allow ?token= for GET only.
-    if request.method == "GET":
-        return request.query_params.get("token")
     return None
+
+
+def create_signed_file_token(user_id: int, path: str, ttl_seconds: int = 60) -> str:
+    now = int(time.time())
+    payload = {
+        "sub": str(user_id),
+        "purpose": "file",
+        "path": path,
+        "iat": now,
+        "exp": now + ttl_seconds,
+    }
+    return jwt.encode(payload, get_secret_key(), algorithm=ALGO)
+
+
+def verify_signed_file_token(sig: str, expected_path: str, db: Session) -> User:
+    unauthorized = HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid or expired file URL")
+    if not sig:
+        raise unauthorized
+    try:
+        payload = jwt.decode(sig, get_secret_key(), algorithms=[ALGO])
+        if payload.get("purpose") != "file" or payload.get("path") != expected_path:
+            raise unauthorized
+        user_id = int(payload["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise unauthorized from None
+    user = db.scalar(select(User).where(User.id == user_id))
+    if not user:
+        raise unauthorized
+    return user
 
 
 def current_user(request: Request, db: Session = Depends(get_db)) -> User:
@@ -66,6 +92,8 @@ def current_user(request: Request, db: Session = Depends(get_db)) -> User:
         raise unauthorized
     try:
         payload = jwt.decode(token, get_secret_key(), algorithms=[ALGO])
+        if payload.get("purpose") == "file":
+            raise unauthorized
         user_id = int(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise unauthorized from None

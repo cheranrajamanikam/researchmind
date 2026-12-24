@@ -5,14 +5,14 @@ import logging
 import uuid
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..db import get_db
-from ..models import Chunk, Page, Paper
-from ..security import current_user
+from ..models import Chunk, Page, Paper, User
+from ..security import create_signed_file_token, current_user, verify_signed_file_token
 from ..services import pipeline
 from ..services.retrieval import VECTOR_CACHE
 from .deps import paper_or_404, project_or_404
@@ -20,6 +20,7 @@ from .serializers import job_state, paper_out
 
 log = logging.getLogger("researchmind.papers")
 router = APIRouter(tags=["papers"], dependencies=[Depends(current_user)])
+file_router = APIRouter(tags=["papers"])
 
 
 def delete_paper_files(db: Session, paper: Paper) -> None:
@@ -125,8 +126,20 @@ def get_pages(paper_id: int, db: Session = Depends(get_db)) -> list[dict]:
     ]
 
 
-@router.get("/papers/{paper_id}/file")
-def get_file(paper_id: int, db: Session = Depends(get_db)) -> FileResponse:
+@router.post("/papers/{paper_id}/signed-url")
+def signed_file_url(paper_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    paper_or_404(db, paper_id)
+    path = f"/api/papers/{paper_id}/file"
+    sig = create_signed_file_token(user.id, path, ttl_seconds=60)
+    return {"url": f"{path}?sig={sig}", "expires_in": 60}
+
+
+@file_router.get("/papers/{paper_id}/file")
+def get_file(paper_id: int, request: Request, sig: str | None = None, db: Session = Depends(get_db)) -> FileResponse:
+    if sig is not None:
+        verify_signed_file_token(sig, f"/api/papers/{paper_id}/file", db)
+    else:
+        current_user(request, db)
     paper = paper_or_404(db, paper_id)
     path = Path(paper.file_path)
     if not path.exists():

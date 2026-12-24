@@ -146,8 +146,8 @@ export const api = {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   },
-  paperFileUrl(paperId: number, page?: number): string {
-    const t = getToken();
-    return `/api/papers/${paperId}/file${t ? `?token=${encodeURIComponent(t)}` : ""}${page ? `#page=${page}` : ""}`;
+  async openPaperFile(paperId: number, page?: number): Promise<void> {
+    const { url } = await json<{ url: string; expires_in: number }>("POST", `/papers/${paperId}/signed-url`, {});
+    window.open(`${url}${page ? `#page=${page}` : ""}`, "_blank", "noopener,noreferrer");
   },
 };
