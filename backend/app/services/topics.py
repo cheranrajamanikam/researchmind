@@ -133,11 +133,20 @@ def generate_topics(db: Session, project: Project, *, llm: Any = None) -> dict[s
     }
     created: list[TopicCandidate] = []
     with db_write_guard():
+        from .evidence import get_or_create_span
+
         for d in drafts[:10]:
             nk = _norm_key(d["title"])
             if not nk or nk in rejected or nk in existing_keys:
                 continue
             existing_keys.add(nk)
+            first_ev_id = None
+            for ev_item in d["evidence"]:
+                if isinstance(ev_item, dict) and ev_item.get("paper_id") and ev_item.get("quote"):
+                    first_ev_id = get_or_create_span(
+                        db, paper_id=int(ev_item["paper_id"]), page=int(ev_item.get("page") or 1), text=str(ev_item["quote"])
+                    ).id
+                    break
             tc = TopicCandidate(
                 project_id=project.id,
                 title=d["title"][:300],
@@ -145,6 +154,7 @@ def generate_topics(db: Session, project: Project, *, llm: Any = None) -> dict[s
                 existing_work=d["existing_work"],
                 open_gap=d["open_gap"],
                 evidence=d["evidence"],
+                evidence_id=first_ev_id,
                 evidence_status=d["evidence_status"],
                 feasibility=d["feasibility"],
                 risks=d["risks"],

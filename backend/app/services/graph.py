@@ -134,6 +134,11 @@ def build_graph(db: Session, project_id: int) -> dict[str, Any]:
             ))
 
     with db_write_guard():
+        from .evidence import get_or_create_span
+
+        for e in new_edges:
+            if e.paper_id is not None and e.page is not None and e.quote:
+                e.evidence_id = get_or_create_span(db, paper_id=e.paper_id, page=e.page, text=e.quote).id
         db.add_all(new_edges)
         db.add_all(clusters)
         db.commit()
