@@ -4,7 +4,7 @@ Status legend: `verified-real` | `verified-mock` | `unverified` | `not-built` | 
 
 | Feature | Status | Notes / Verification |
 |---|---|---|
-| Core Auth, Projects, Papers, Search (FTS5 + embeddings), Threads, Analysis | `verified-mock` | Existing 55 backend + 24 frontend tests pass (with FTS5 triggers restored in migration `0003`) |
+| Core Auth, Projects, Papers, Search (FTS5 + embeddings), Threads, Analysis | `verified-mock` | 89 backend + 31 frontend tests pass (with FTS5 triggers restored in migration `0003`) |
 | Workflow State Machine & 8 Checkpoints (Decision Log atomic writes) | `verified-mock` | `test_phase1_foundation.py` + `test_phase4_survey.py` |
 | LLM Provider Abstraction & Router (Ollama + optional Gemini `google-genai`) | `verified-mock` | SDK `3.12.0` installed & signatures verified; error mapping (401/403/429/500/504/safety/empty), fallback, JSON repair-once tested with mocks; **live Ollama & Gemini API calls not verified in sandbox** |
 | Privacy Gate (`cloud_enabled`, `local_only`), Key Masking & `llm_calls` Ledger | `verified-mock` | Verified zero outbound sockets under defaults; key masked to last 4; CSV export tested |
@@ -19,7 +19,10 @@ Status legend: `verified-real` | `verified-mock` | `unverified` | `not-built` | 
 | Survey Outline (CP7), Synthesis & Accept/Edit/Reject Paragraphs (CP8) | `verified-mock` | Refuses CP8 with zero accepted; prompt-injection delimiters verified |
 | Literature Graph (Citation, Semantic Clusters, Concept Edges) & Exports | `verified-mock` | Corpus-only citations, quote-verified concept edges, cluster rename, GraphML/CSV/BibTeX tested |
 | Manuscript Editor, Authorship Ledger, Disclosure & Exports (MD/LaTeX/BibTeX/DOCX) | `verified-mock` | Unaccepted AI text blocked from import; disclosure policy note; DOCX (`PK` zip) & draft checker tested |
-| Diagnostics Page & Sample Project Onboarding | `verified-mock` | Integrity check, migration head `0008`, redacted diagnostics, 4-paper sample onboarding |
+| Diagnostics Page & Sample Project Onboarding | `verified-mock` | Integrity check, migration head `0009`, redacted diagnostics, 4-paper sample onboarding |
+| Signed PDF URLs (60s path-bound, `?token=` removed) | `verified-mock` | `test_signed_urls.py` verifies `401` on `?token=`, wrong path, expired sig, and Bearer misuse |
+| Evidence Span Table (`evidence` + migration `0009` backfill) | `verified-mock` | `test_evidence_migration.py` verifies dedup, verbatim offsets, unresolved status, and `0008 -> 0009` upgrade |
+| GitHub Actions CI (`ci.yml`), pre-commit & Dependabot | `unverified` | Added in M0; not yet executed on GitHub runners |
 | Live Ollama model calls (`qwen2.5:7b` / `nomic-embed-text`) | `unverified` | Sandbox HTTP proxy blocks `localhost:11434` (`403`) |
 | Live Gemini API calls | `unverified` | No live API key used in automated tests (key pasted in chat was intentionally ignored and not stored) |
 | Live OpenAlex / Semantic Scholar / arXiv queries | `unverified` | External network calls mocked in tests |

@@ -4,7 +4,7 @@
 
 *(Formerly ResearchMind. Internal env-var prefixes `RM_*`, API routes `/api/*`, Python module paths, and the SQLite database file remain unchanged so existing workspaces open seamlessly with zero migration.)*
 
-Lumineer helps researchers move from domain selection to a verified, disclosed manuscript draft: pick domain(s), confirm a Research Brief, evaluate evidence-backed topic candidates, approve a search plan, screen papers, acquire OA PDFs, extract structured cards, synthesize a verified survey, explore the literature graph, write/accept paragraphs, run pre-submission checks, and export with an AI-use disclosure.
+Lumineer helps researchers move from domain selection to a disclosed manuscript draft: pick domain(s), confirm a Research Brief, evaluate evidence-backed topic candidates, approve a search plan, screen papers, acquire OA PDFs, extract structured cards, draft a survey with backend-resolved quotes *(note: claim-level NLI verification arrives in M1; current survey support check is lexical only)*, explore the literature graph, write/accept paragraphs, run pre-submission checks, and export with an AI-use disclosure.
 
 > **Important:** Lumineer reduces reading and synthesis burden — it does **not** replace reading the cited papers and does **not** guarantee correctness. Always verify passages, numbers, and venue AI-use policies before submission.
 
@@ -75,7 +75,7 @@ Open <http://127.0.0.1:8000>. API documentation is at <http://127.0.0.1:8000/api
 | `RM_ANSWER_MODEL` | `qwen2.5:7b` | Ollama chat/extraction model |
 | `RM_EMBED_MODEL` | `nomic-embed-text` | Ollama embedding model |
 | `GEMINI_API_KEY` | *(unset)* | Optional Gemini API key (prefer Settings UI / OS keyring) |
-| `RM_GEMINI_MODEL` | *(unset)* | Gemini generation model (e.g. `gemini-4-hydrogen`) |
+| `RM_GEMINI_MODEL` | *(unset)* | Gemini generation model (e.g. `<your-model>`) |
 | `RM_GEMINI_EMBED_MODEL` | *(unset)* | Gemini embedding model (e.g. `gemini-embedding-001`) |
 | `RM_CLOUD_ENABLED` | `false` | Master opt-in for cloud LLM calls |
 | `RM_ONLINE_DISCOVERY` | `false` | Opt-in for short-query scholarly search |
