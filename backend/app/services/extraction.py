@@ -6,7 +6,6 @@ paper's own page text. Everything else is flagged "verify" for the human, with b
 """
 from __future__ import annotations
 
-import json
 import logging
 import re
 from collections import Counter
@@ -19,8 +18,17 @@ from ..models import ExtractedField, Page, Paper, ResultRow, utcnow
 from .llm import get_llm
 from .llm.base import delimit_untrusted, system_with_untrusted_guard
 from .ollama import LLMClient, OllamaError, OllamaUnavailable, parse_json_object
-from .results import DATASET_LEXICON, METRIC_WORDS, Claim, norm_dataset, norm_method, norm_metric, parse_paper_claims, split_sentences
-from .text import coverage, content_terms, tokens
+from .results import (
+    DATASET_LEXICON,
+    METRIC_WORDS,
+    Claim,
+    norm_dataset,
+    norm_method,
+    norm_metric,
+    parse_paper_claims,
+    split_sentences,
+)
+from .text import tokens
 
 log = logging.getLogger("researchmind.extraction")
 

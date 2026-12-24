@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy.orm import Session
@@ -13,8 +14,7 @@ from .grounding import build_citation
 from .ollama import LLMClient
 from .results import norm_dataset, norm_method, norm_metric, parse_paper_claims
 from .retrieval import Hit, search
-from .text import best_quote, content_terms, coverage, split_sentences
-from pathlib import Path
+from .text import content_terms, coverage, split_sentences
 
 # ---------------------------------------------------------------- numeric consistency
 

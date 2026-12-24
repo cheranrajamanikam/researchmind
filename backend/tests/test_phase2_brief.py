@@ -4,12 +4,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import jsonschema
+import pytest
 
 from app.services import brief as brief_svc
 
 
 def test_shipped_taxonomy_validates_against_schema():
+    jsonschema = pytest.importorskip("jsonschema")
     tax_dir = Path(__file__).resolve().parents[1] / "app" / "data" / "taxonomy"
     schema = json.loads((tax_dir / "schema.json").read_text(encoding="utf-8"))
     data = json.loads((tax_dir / "v1.json").read_text(encoding="utf-8"))

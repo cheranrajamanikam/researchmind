@@ -11,7 +11,15 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from ..db import db_write_guard, get_db
-from ..models import AcquisitionAttempt, PaperCard, ScreeningItem, SearchPlan, SurveyOutline, SurveyParagraph, User, utcnow
+from ..models import (
+    AcquisitionAttempt,
+    PaperCard,
+    ScreeningItem,
+    SearchPlan,
+    SurveyParagraph,
+    User,
+    utcnow,
+)
 from ..security import current_user
 from ..services import survey as survey_svc
 from ..services.errors import AppError

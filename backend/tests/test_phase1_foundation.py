@@ -8,7 +8,6 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-from google.genai import errors as genai_errors
 
 from app.db import SessionLocal
 from app.models import Chunk, Decision, Job, LLMCall, Project, WorkflowTransition
@@ -284,6 +283,8 @@ def test_router_json_repair_once_then_fail(auth, project_id):
     (504, Timeout),
 ])
 def test_gemini_provider_error_mapping(status, expected_exc):
+    genai_errors = pytest.importorskip("google.genai.errors")
+
     class _FakeResp:
         headers = {"Retry-After": "2"}
 

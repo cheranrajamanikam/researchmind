@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from ..models import ExtractedField, Paper, ResultRow
-from .extraction import FIELD_NAMES, norm_value
+from .extraction import norm_value
 from .results import norm_dataset, norm_method, norm_metric
 
 DIFF_FIELDS = ["Method", "Dataset", "Split", "Model", "Conditions", "Metric", "Metric value", "Hyperparameters", "Hardware", "Seeds", "Code link"]

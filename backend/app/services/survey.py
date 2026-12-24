@@ -289,6 +289,15 @@ def draft_survey_sections(db: Session, project: Project) -> list[dict[str, Any]]
                     unsupported.append({"sentence": sent, "reason": "No supporting quote matched this sentence."})
 
         with db_write_guard():
+            from .evidence import get_or_create_span
+
+            first_ev_id = None
+            for c_item in cites:
+                if isinstance(c_item, dict) and c_item.get("paper_id") and c_item.get("quote"):
+                    first_ev_id = get_or_create_span(
+                        db, paper_id=int(c_item["paper_id"]), page=int(c_item.get("page") or 1), text=str(c_item["quote"])
+                    ).id
+                    break
             p = SurveyParagraph(
                 project_id=project.id,
                 section_id=sec_id,
@@ -296,6 +305,7 @@ def draft_survey_sections(db: Session, project: Project) -> list[dict[str, Any]]
                 order_idx=idx,
                 draft_text=text,
                 citations=cites,
+                evidence_id=first_ev_id,
                 unsupported_flags=unsupported,
                 provider=str(ans.meta.get("provider") or "ollama"),
                 model=str(ans.meta.get("model") or ""),

@@ -21,14 +21,11 @@ from .base import (
     parse_json_object,
 )
 from .errors import (
-    AuthError,
     InvalidResponse,
     LLMError,
-    OptionalDependencyMissing,
     PrivacyBlocked,
     ProviderUnavailable,
     RateLimited,
-    SafetyBlocked,
     Timeout,
 )
 from .ollama_provider import OllamaProvider
@@ -349,8 +346,8 @@ def set_router_factory(factory: Callable[[Session], LLMRouter] | None) -> None:
 def get_llm(db: Session):
     if _factory is not None:
         return _factory(db)
-    from ..ollama import OllamaClient
     from ...services import settings_store
+    from ..ollama import OllamaClient
 
     cfg = settings_store.get_all(db)
     if cfg.get("llm_provider") == "gemini" or (cfg.get("task_providers") or {}).get("answer") == "gemini":
@@ -404,8 +401,8 @@ class _LegacyClientAdapter:
             raise ProviderUnavailable(str(e), provider=self.name) from e
 
     def health(self):
-        from .base import ProviderHealth
         from ..ollama import OllamaError, OllamaUnavailable
+        from .base import ProviderHealth
 
         try:
             return ProviderHealth(

@@ -19,7 +19,6 @@ import numpy as np
 from sqlalchemy.orm import Session
 
 from ..models import Paper, SearchReceipt
-from .compare import paper_label
 from .ollama import LLMClient, OllamaError, OllamaUnavailable, parse_json_object
 from .results import DATASET_LEXICON
 from .retrieval import search
@@ -68,7 +67,6 @@ def clean_query(q: str) -> str:
 
 
 def fallback_queries(text: str) -> list[str]:
-    terms = content_terms(text)
     # use original (unstemmed) words in order of appearance for readable queries
     words = []
     for w in re.findall(r"[A-Za-z][A-Za-z\-]+", text):

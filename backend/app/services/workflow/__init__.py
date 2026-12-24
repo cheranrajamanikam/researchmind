@@ -1,8 +1,8 @@
 from .state_machine import (
-    CHECKPOINTS,
     CHECKPOINT_BY_KEY,
-    STATES,
+    CHECKPOINTS,
     STATE_INDEX,
+    STATES,
     advance_checkpoint,
     get_workflow,
     next_checkpoint,

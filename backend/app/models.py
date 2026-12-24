@@ -356,6 +356,19 @@ class ResearchBrief(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
 
+class Evidence(Base):
+    __tablename__ = "evidence"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    paper_id: Mapped[int] = mapped_column(ForeignKey("papers.id", ondelete="CASCADE"), index=True)
+    page: Mapped[int] = mapped_column(Integer)
+    start: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    end: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    text: Mapped[str] = mapped_column(Text)
+    text_hash: Mapped[str] = mapped_column(String(64), index=True)
+    status: Mapped[str] = mapped_column(String(24), default="resolved")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class TopicCandidate(Base):
     __tablename__ = "topic_candidates"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -365,6 +378,7 @@ class TopicCandidate(Base):
     existing_work: Mapped[str] = mapped_column(Text, default="")
     open_gap: Mapped[str] = mapped_column(Text, default="")
     evidence: Mapped[list] = mapped_column(JSON, default=list)
+    evidence_id: Mapped[int | None] = mapped_column(ForeignKey("evidence.id", ondelete="SET NULL"), nullable=True, index=True)
     evidence_status: Mapped[str] = mapped_column(String(32), default="insufficient evidence")
     feasibility: Mapped[dict] = mapped_column(JSON, default=dict)
     risks: Mapped[list] = mapped_column(JSON, default=list)
@@ -463,6 +477,7 @@ class SurveyParagraph(Base):
     draft_text: Mapped[str] = mapped_column(Text)
     edited_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     citations: Mapped[list] = mapped_column(JSON, default=list)
+    evidence_id: Mapped[int | None] = mapped_column(ForeignKey("evidence.id", ondelete="SET NULL"), nullable=True, index=True)
     unsupported_flags: Mapped[list] = mapped_column(JSON, default=list)
     provider: Mapped[str] = mapped_column(String(40), default="ollama")
     model: Mapped[str] = mapped_column(String(120), default="")
@@ -493,6 +508,7 @@ class GraphEdge(Base):
     paper_id: Mapped[int | None] = mapped_column(ForeignKey("papers.id", ondelete="CASCADE"), nullable=True)
     page: Mapped[int | None] = mapped_column(Integer, nullable=True)
     quote: Mapped[str] = mapped_column(Text, default="")
+    evidence_id: Mapped[int | None] = mapped_column(ForeignKey("evidence.id", ondelete="SET NULL"), nullable=True, index=True)
     weight: Mapped[float] = mapped_column(Float, default=1.0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 

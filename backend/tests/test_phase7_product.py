@@ -7,7 +7,7 @@ import json
 def test_diagnostics_and_sample_project_onboarding(auth):
     d = auth.get("/api/system/diagnostics").json()
     assert d["db_integrity"]["ok"] is True
-    assert d["migration_head"] == "0008"
+    assert d["migration_head"] == "0009"
     assert d["flags"]["cloud_enabled"] is False
     assert d["flags"]["online_discovery"] is False
     assert d["flags"]["pdf_fetch"] is False

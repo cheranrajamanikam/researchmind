@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from ..ollama import OllamaClient, OllamaError, OllamaUnavailable
-from .base import LLMProvider, LLMRequest, LLMResponse, LLMStreamChunk, ProviderHealth
+from .base import LLMRequest, LLMResponse, LLMStreamChunk, ProviderHealth
 from .errors import InvalidResponse, ProviderUnavailable, Timeout
 
 

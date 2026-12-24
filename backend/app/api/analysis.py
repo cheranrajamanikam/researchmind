@@ -11,16 +11,41 @@ from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..models import (
-    Chunk, Decision, DecisionAlert, EvalQuestion, EvalRun, ExtractedField, Page, Paper, Prediction, ProvDocument,
-    ReadingItem, SearchReceipt, Thread, utcnow,
+    Chunk,
+    Decision,
+    DecisionAlert,
+    EvalQuestion,
+    EvalRun,
+    ExtractedField,
+    Page,
+    Paper,
+    Prediction,
+    ProvDocument,
+    ReadingItem,
+    SearchReceipt,
+    Thread,
+    utcnow,
 )
 from ..security import current_user
 from ..services import compare, discovery, evaluation, extraction, gaps, integrity, settings_store, think
 from ..services.ollama import LLMClient
 from .deps import llm_dep, paper_or_404, project_or_404
 from .schemas import (
-    DecisionIn, DecisionPatch, DiffIn, DiscoverIn, DraftAuditIn, EvalRunIn, FieldAction, OverclaimIn, PredictionIn,
-    PriorWorkIn, ProvDocIn, ProvDocPatch, ReadingIn, ReadingPatch, ReflectionIn,
+    DecisionIn,
+    DecisionPatch,
+    DiffIn,
+    DiscoverIn,
+    DraftAuditIn,
+    EvalRunIn,
+    FieldAction,
+    OverclaimIn,
+    PredictionIn,
+    PriorWorkIn,
+    ProvDocIn,
+    ProvDocPatch,
+    ReadingIn,
+    ReadingPatch,
+    ReflectionIn,
 )
 from .serializers import job_state, paper_out
 

@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from ..db import db_write_guard
-from ..models import AuthorshipLedgerEntry, ManuscriptParagraph, Paper, Project, SurveyParagraph, utcnow
+from ..models import AuthorshipLedgerEntry, ManuscriptParagraph, Paper, Project, SurveyParagraph
 from .graph import export_bibtex
 from .integrity import draft_citation_audit, numeric_consistency, overclaim_review
 from .llm import get_llm

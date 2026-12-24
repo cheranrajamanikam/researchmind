@@ -76,7 +76,7 @@ export default function Viewer() {
               <Button onClick={() => setZoom((z) => Math.max(70, z - 10))} title="Smaller text">−</Button>
               <span>{zoom}%</span>
               <Button onClick={() => setZoom((z) => Math.min(160, z + 10))} title="Larger text">+</Button>
-              <a className="button button--secondary" href={api.paperFileUrl(paperData.id, page)} target="_blank" rel="noreferrer">Open original PDF</a>
+              <Button variant="secondary" onClick={() => void api.openPaperFile(paperData.id, page)}>Open original PDF</Button>
             </div>
           </div>
           <div className="viewer__body">
