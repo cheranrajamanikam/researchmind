@@ -10,7 +10,8 @@ from sqlalchemy.orm import Session
 from ..db import db_write_guard, get_db
 from ..models import TopicCandidate, TopicCriterion, User, utcnow
 from ..security import current_user
-from ..services import discovery, settings_store, topics as topic_svc
+from ..services import discovery, settings_store
+from ..services import topics as topic_svc
 from ..services.errors import AppError
 from ..services.llm import get_llm
 from .deps import project_or_404

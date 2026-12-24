@@ -8,7 +8,8 @@ from sqlalchemy.orm import Session
 
 from ..db import db_write_guard
 from ..models import Paper, Project, TopicCandidate, TopicCriterion, utcnow
-from . import brief as brief_svc, discovery, settings_store
+from . import brief as brief_svc
+from . import discovery, settings_store
 from .compare import find_conflicts
 from .errors import AppError
 from .gaps import build_gap_map

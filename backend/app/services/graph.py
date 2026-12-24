@@ -11,7 +11,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from ..db import db_write_guard
-from ..models import ExtractedField, GraphCluster, GraphEdge, Page, Paper, ResultRow, utcnow
+from ..models import ExtractedField, GraphCluster, GraphEdge, Page, Paper, ResultRow
 from .compare import paper_label
 from .text import content_terms, split_sentences
 

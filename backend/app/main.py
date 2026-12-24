@@ -38,7 +38,22 @@ async def lifespan(app: FastAPI):  # noqa: ANN201
 
 
 def create_app() -> FastAPI:
-    from .api import analysis, auth, brief, diagnostics, graph, manuscript, papers, projects, search, survey, system, threads, topics, workflow
+    from .api import (
+        analysis,
+        auth,
+        brief,
+        diagnostics,
+        graph,
+        manuscript,
+        papers,
+        projects,
+        search,
+        survey,
+        system,
+        threads,
+        topics,
+        workflow,
+    )
 
     cfg = get_settings()
     app = FastAPI(title="ResearchMind", version=__version__, lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json")

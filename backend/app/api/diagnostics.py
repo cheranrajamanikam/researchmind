@@ -85,7 +85,9 @@ def get_diagnostics(db: Session = Depends(get_db)) -> dict[str, Any]:
 def create_sample_project(db: Session = Depends(get_db)) -> dict[str, Any]:
     """Create a project loaded with the 4 bundled synthetic sample PDFs so every feature works in minutes."""
     import shutil
+
     from eval.samples import write_samples  # type: ignore[import-not-found]
+
     from ..config import get_settings
 
     cfg = get_settings()
