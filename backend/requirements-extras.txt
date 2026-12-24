@@ -5,7 +5,7 @@
 google-genai>=3.8.0
 
 # OS keyring for Gemini API key storage (falls back to data/.gemini_key with 0600 perms)
-keyring>=25.0.0
+keyring>=25.7.0
 
 # Retries & backoff helpers
 tenacity>=9.0.0
