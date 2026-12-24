@@ -1,7 +1,10 @@
 """Phase 6 tests: accepted-only import into manuscript, authorship ledger, AI-use disclosures, MD/LaTeX/BibTeX/DOCX exports, draft check."""
 from __future__ import annotations
 
+import importlib.util
 import json
+
+import pytest
 
 
 def test_manuscript_only_imports_accepted_survey_and_tracks_ledger(uploaded, auth, project_id, fake_llm):
@@ -38,8 +41,9 @@ def test_manuscript_only_imports_accepted_survey_and_tracks_ledger(uploaded, aut
     assert auth.get(f"/api/projects/{project_id}/export.md").status_code == 200
     assert "\\documentclass{article}" in auth.get(f"/api/projects/{project_id}/export.tex").text
     assert "@article{" in auth.get(f"/api/projects/{project_id}/export.bib").text
-    docx_r = auth.get(f"/api/projects/{project_id}/export.docx")
-    assert docx_r.status_code == 200 and docx_r.content[:2] == b"PK"
+    if importlib.util.find_spec("docx") is not None:
+        docx_r = auth.get(f"/api/projects/{project_id}/export.docx")
+        assert docx_r.status_code == 200 and docx_r.content[:2] == b"PK"
 
     # Pre-submission checks & draft upload
     pre = auth.get(f"/api/projects/{project_id}/presubmission").json()
@@ -50,3 +54,9 @@ def test_manuscript_only_imports_accepted_survey_and_tracks_ledger(uploaded, aut
     )
     assert chk.status_code == 200
     assert chk.json()["words"] >= 5
+
+
+def test_export_docx_when_installed(uploaded, auth, project_id):
+    pytest.importorskip("docx")
+    docx_r = auth.get(f"/api/projects/{project_id}/export.docx")
+    assert docx_r.status_code == 200 and docx_r.content[:2] == b"PK"
