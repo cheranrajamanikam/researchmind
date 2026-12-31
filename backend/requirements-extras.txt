@@ -2,7 +2,7 @@
 # Install selectively or all together: pip install -r backend/requirements-extras.txt
 
 # Cloud LLM (Gemini) — opt-in only, off by default
-google-genai>=3.8.0
+google-genai>=3.12.0
 
 # OS keyring for Gemini API key storage (falls back to data/.gemini_key with 0600 perms)
 keyring>=25.7.0
